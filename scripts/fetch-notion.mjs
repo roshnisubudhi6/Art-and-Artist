@@ -155,11 +155,11 @@ async function download(url, name) {
     return null;
   }
 }
-async function wikipediaImage(title, name) {
+async function wikipediaImage(title, name, anyLicense = false) {
   const cached = fs.readdirSync(IMG_DIR).find((f) => f.startsWith(`wiki-${slugify(name)}.`));
   if (cached) return { src: `img/${cached}`, credit: 'Wikipedia', creditUrl: `https://en.wikipedia.org/wiki/${title}` };
   try {
-    const api = `https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1200&titles=${title}`;
+    const api = `https://en.wikipedia.org/w/api.php?action=query&format=json&redirects=1&prop=pageimages&piprop=thumbnail&pithumbsize=1200${anyLicense ? '&pilicense=any' : ''}&titles=${title}`;
     const r = await (await fetch(api, { headers: { 'User-Agent': UA } })).json();
     const page = Object.values(r.query?.pages || {})[0];
     const src = page?.thumbnail?.source;
@@ -194,7 +194,7 @@ async function enrich(item, page, kind) {
   const ov = overrides[kind === 'artist' ? 'artists' : 'paintings']?.[item.name];
   if (!item.image && cfg.wikipediaImages) {
     const title = ov?.wiki || encodeURIComponent(item.name.replace(/ /g, '_'));
-    item.image = await wikipediaImage(title, item.name);
+    item.image = await wikipediaImage(title, item.name, !!ov?.anyLicense);
   }
   item.imageAccent = await dominant(item.image?.src);
   item.body = await blocksToHtml(await children(page.id), `${kind}-${item.name}`);
@@ -212,7 +212,7 @@ if (!TOKEN) {
       if (item.image?.src && fs.existsSync(path.join(ROOT, 'public', item.image.src))) continue;
       const ov = overrides[kind === 'artist' ? 'artists' : 'paintings']?.[stripTags(item.name).trim()];
       if (!cfg.wikipediaImages || /^\d{3,4}\s*:/.test(item.name)) continue;
-      item.image = await wikipediaImage(ov?.wiki || encodeURIComponent(stripTags(item.name).trim().replace(/ /g, '_')), stripTags(item.name).trim());
+      item.image = await wikipediaImage(ov?.wiki || encodeURIComponent(stripTags(item.name).trim().replace(/ /g, '_')), stripTags(item.name).trim(), !!ov?.anyLicense);
       item.imageAccent = await dominant(item.image?.src);
       if (item.image) found++;
     }

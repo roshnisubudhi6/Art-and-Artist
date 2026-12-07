@@ -249,3 +249,6 @@ blockquote cite { display: block; font: 14px var(--sans); color: var(--muted); m
   .tabs button:first-child { padding-left: 0; }
 }
 .mini figcaption { display: none; }
+
+/* Show whole paintings, never cropped, on the big pictures */
+.hero-pic .pic img, .detail-pic .pic img { object-fit: contain; }

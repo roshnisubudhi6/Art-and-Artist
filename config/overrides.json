@@ -1,5 +1,5 @@
 {
-  "_note": "Optional extras the Notion data doesn't hold yet. 'accent' is the colour used when this item is the pick of the day (a Notion 'Accent colour' field wins over this). 'wiki' is the Wikipedia article used to find a picture when Notion has no Image.",
+  "_note": "Optional extras the Notion data doesn't hold yet. 'accent' is the colour used when this item is the pick of the day (a Notion 'Accent colour' field wins over this). 'wiki' is the Wikipedia article used to find a picture when Notion has no Image. 'anyLicense' also allows Wikipedia's non-free (fair-use) picture.",
   "paintings": {
     "The Persistence of Memory": {"accent":"#8A5A12","wiki":"The_Persistence_of_Memory","movement":"surrealism"},
     "The Birth of Venus": {"accent":"#2F6B6A","wiki":"The_Birth_of_Venus","movement":"renaissance"},
@@ -9,7 +9,7 @@
     "Morning in a City": {"accent":"#8C5B3E","wiki":"Morning_in_a_City"},
     "The Scream": {"accent":"#A63D17","wiki":"The_Scream"},
     "Christina's World": {"accent":"#7B6A3A","wiki":"Christina%27s_World"},
-    "No. 5, 1948": {"accent":"#6B5A2E","wiki":"No._5,_1948","movement":"abstract-expressionism"},
+    "No. 5, 1948": {"accent":"#6B5A2E","wiki":"No._5,_1948","movement":"abstract-expressionism","anyLicense":true},
     "The Death of Socrates": {"accent":"#8E2B2B","wiki":"The_Death_of_Socrates","movement":"romanticism"},
     "Three Gorges Dam Migration": {"accent":"#4F6B5A"},
     "Home is a foreign Place": {"accent":"#444444","movement":"today"}
