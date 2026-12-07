@@ -107,6 +107,10 @@ for (const m of data.movements || []) {
 stops.sort((a, b) => a.start - b.start);
 
 for (const a of artists) {
+  // A tag like "Pop Art" is a style, not a role: show it under Style.
+  const styleTags = a.tags.filter((t) => stops.some((s) => valueMatches(s, t)));
+  a.roles = a.tags.filter((t) => !styleTags.includes(t));
+  a.allStyles = [...new Set([...a.styles, ...styleTags])];
   a.movements = stops.filter(
     (s) => [...a.styles, ...a.tags, a.era].some((v) => v && valueMatches(s, v)) || s.names.some((n) => findArtist(n) === a),
   );
@@ -118,7 +122,6 @@ for (const p of paintings) {
   if (p.isNote) continue;
   let s = p.ovMovement && stopById[p.ovMovement];
   if (!s && p.artist?.movements?.length) s = p.artist.movements[0];
-  if (!s && p.year) s = [...stops].reverse().find((x) => x.start <= p.year && x.start < 9999);
   p.movement = s || null;
   if (s) s.works.push(p);
 }
@@ -131,7 +134,7 @@ for (const s of stops) {
 
 // ---------- Page parts ----------
 const fmtMonth = (iso) => new Date(iso).toLocaleDateString('en-GB', { month: 'short', year: 'numeric', timeZone: 'UTC' });
-const artistMeta = (a) => [a.tags.filter((t) => !a.styles.includes(t)).join(', '), a.place].filter(Boolean).join(' · ');
+const artistMeta = (a) => [(a.roles || a.tags).join(', '), a.place].filter(Boolean).join(' · ');
 const paintingMeta = (p) => [p.artist?.name || p.painter, p.year, p.movement?.name].filter(Boolean).join(' · ');
 
 // A picture, or a "plate" in the item's colour while there's no picture yet.
@@ -208,7 +211,7 @@ const pickData = picks.map((x) => {
   return {
     kind: isP ? 'Painting of the day' : 'Artist of the day',
     name: x.name,
-    meta: isP ? paintingMeta(x) : [artistMeta(x), x.styles.join(', ')].filter(Boolean).join(' · '),
+    meta: isP ? paintingMeta(x) : [artistMeta(x), x.allStyles.join(', ')].filter(Boolean).join(' · '),
     blurb: stripTags(x.body || '').slice(0, 220),
     url: x.url,
     img: x.image?.src || null,
@@ -255,7 +258,7 @@ page({
 <section class="band wrap">
   <form class="search" action="catalogue.html" role="search">
     <label for="home-q" class="vh">Search the Index</label>
-    <input id="home-q" name="q" type="search" placeholder="Search “Klimt”, “Paris”, “Surrealism”…" autocomplete="off">
+    <input id="home-q" name="q" type="search" placeholder="Search artists, places, styles" autocomplete="off">
     <button class="btn dark" type="submit">Search</button>
   </form>
 </section>
@@ -308,8 +311,8 @@ const countBy = (arr) => {
   for (const v of arr) m.set(v, (m.get(v) || 0) + 1);
   return [...m.entries()].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]));
 };
-const whoVals = countBy(artists.flatMap((a) => a.tags.filter((t) => !a.styles.includes(t))));
-const styleVals = countBy(artists.flatMap((a) => a.styles));
+const whoVals = countBy(artists.flatMap((a) => a.roles));
+const styleVals = countBy(artists.flatMap((a) => a.allStyles));
 const whereVals = countBy(artists.flatMap((a) => a.places));
 const attr = (arr) => esc(arr.join('|'));
 const facet = (name, label, vals) => `
@@ -327,7 +330,7 @@ page({
   <h1>The Index</h1>
   <form class="search" role="search" onsubmit="return false">
     <label for="q" class="vh">Search</label>
-    <input id="q" name="q" type="search" placeholder="Search “Klimt”, “Paris”, “blue”…" autocomplete="off">
+    <input id="q" name="q" type="search" placeholder="Search “Klimt”, “Paris”, “Baroque”" autocomplete="off">
   </form>
   <div class="tabs" role="tablist" aria-label="Show">
     <button type="button" role="tab" data-type="" aria-selected="true">All</button>
@@ -356,7 +359,7 @@ page({
       <div class="grid">
       ${artists
         .map(
-          (a) => `<a class="card item" href="${a.url}" data-type="artist" data-name="${esc(a.name)}" data-created="${esc(a.created)}" data-year="" data-who="${attr(a.tags)}" data-style="${attr([...a.styles, ...a.movements.map((m) => m.name)])}" data-where="${attr(a.places)}" data-text="${esc(norm([a.name, a.place, ...a.tags, ...a.styles, ...a.movements.map((m) => m.name)].join(' ')))}">${picture(a, b, { cls: 'thumb' })}<span class="name">${esc(a.name)}</span><span class="meta">${esc(artistMeta(a))}</span>${a.styles.length ? `<span class="meta">${esc(a.styles.join(', '))}</span>` : ''}</a>`,
+          (a) => `<a class="card item" href="${a.url}" data-type="artist" data-name="${esc(a.name)}" data-created="${esc(a.created)}" data-year="" data-who="${attr(a.roles)}" data-style="${attr([...a.allStyles, ...a.movements.map((m) => m.name)])}" data-where="${attr(a.places)}" data-text="${esc(norm([a.name, a.place, ...a.tags, ...a.styles, ...a.movements.map((m) => m.name)].join(' ')))}">${picture(a, b, { cls: 'thumb' })}<span class="name">${esc(a.name)}</span><span class="meta">${esc(artistMeta(a))}</span>${a.allStyles.length ? `<span class="meta">${esc(a.allStyles.join(', '))}</span>` : ''}</a>`,
         )
         .join('')}
       </div>
@@ -367,7 +370,7 @@ page({
         <tbody>
         ${paintings
           .map(
-            (p) => `<tr class="item" data-type="painting" data-name="${esc(p.name)}" data-created="${esc(p.created)}" data-year="${p.year ?? ''}" data-who="${attr(p.artist?.tags || [])}" data-style="${attr([...(p.artist?.styles || []), p.movement?.name].filter(Boolean))}" data-where="${attr(p.artist?.places || [])}" data-text="${esc(norm([p.name, p.painter, p.year, p.movement?.name].join(' ')))}"><td><a href="${p.url}">${picture(p, b, { cls: 'mini' })}<span>${esc(p.name)}</span></a></td><td>${p.artist ? `<a href="${p.artist.url}">${esc(p.painter)}</a>` : esc(p.painter || '—')}</td><td class="num">${p.year ?? '—'}</td></tr>`,
+            (p) => `<tr class="item" data-type="painting" data-name="${esc(p.name)}" data-created="${esc(p.created)}" data-year="${p.year ?? ''}" data-who="${attr(p.artist?.roles || [])}" data-style="${attr([...(p.artist?.allStyles || []), p.movement?.name].filter(Boolean))}" data-where="${attr(p.artist?.places || [])}" data-text="${esc(norm([p.name, p.painter, p.year, p.movement?.name].join(' ')))}"><td><a href="${p.url}">${picture(p, b, { cls: 'mini' })}<span>${esc(p.name)}</span></a></td><td>${p.artist ? `<a href="${p.artist.url}">${esc(p.painter)}</a>` : esc(p.painter || '—')}</td><td class="num">${p.year ?? '—'}</td></tr>`,
           )
           .join('')}
         </tbody>
@@ -435,12 +438,12 @@ for (const a of artists) {
 <article class="wrap detail">
   <div class="detail-pic">${picture(a, b)}</div>
   <div class="detail-text">
-    <p class="label"><span class="swatch" aria-hidden="true"></span>${esc(a.tags.join(', ') || 'Artist')}</p>
+    <p class="label"><span class="swatch" aria-hidden="true"></span>${esc(a.roles.join(', ') || 'Artist')}</p>
     <h1>${esc(a.name)}</h1>
     <dl class="facts">
       ${a.place ? `<dt>Where</dt><dd>${esc(a.place)}</dd>` : ''}
       ${a.era ? `<dt>Era</dt><dd>${esc(a.era)}</dd>` : ''}
-      ${a.styles.length ? `<dt>Style</dt><dd>${a.styles.map((s) => `<a href="${b}catalogue.html?style=${encodeURIComponent(s)}">${esc(s)}</a>`).join(', ')}</dd>` : ''}
+      ${a.allStyles.length ? `<dt>Style</dt><dd>${a.allStyles.map((s) => `<a href="${b}catalogue.html?style=${encodeURIComponent(s)}">${esc(s)}</a>`).join(', ')}</dd>` : ''}
       ${a.movements.length ? `<dt>On the timeline</dt><dd>${a.movements.map((m) => `<a href="${b}timeline.html#${m.slug}">${esc(m.name)}</a>`).join(', ')}</dd>` : ''}
     </dl>
     ${a.body ? `<div class="prose">${a.body}</div>` : ''}

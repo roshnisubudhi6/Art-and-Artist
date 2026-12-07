@@ -1,6 +1,14 @@
 // Small progressive enhancements. Every page works without this script.
 {
   document.documentElement.classList.add('js');
+  // Sticky bits sit just under the header, whatever height it wraps to.
+  const setHdr = () => {
+    const top = document.querySelector('.top');
+    const h = top && getComputedStyle(top).position === 'sticky' ? top.offsetHeight : 0;
+    document.documentElement.style.setProperty('--hdr', h + 'px');
+  };
+  setHdr();
+  addEventListener('resize', setHdr);
   const $ = (s, el = document) => el.querySelector(s);
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
 
@@ -86,7 +94,8 @@
       for (const g of groups) g.hidden = !$$('.item', g).some((i) => !i.hidden);
       tabs.forEach((t) => t.setAttribute('aria-selected', String(t.dataset.type === type)));
       $('.empty').hidden = shown > 0;
-      $('.showing').textContent = `Showing ${shown} of ${items.length}`;
+      const total = type ? items.filter((i) => i.dataset.type === type).length : items.length;
+      $('.showing').textContent = shown === total ? `Showing all ${total}` : `Showing ${shown} of ${total}`;
       const n = Object.values(active).flat().length;
       $('[data-nfilters]').textContent = n ? `(${n})` : '';
       const chips = $('.chips');
