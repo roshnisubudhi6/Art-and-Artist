@@ -508,5 +508,7 @@ for (const f of ['site.css', 'app.js']) fs.copyFileSync(path.join(ROOT, 'src', f
 const imgDir = path.join(ROOT, 'public');
 if (fs.existsSync(imgDir)) fs.cpSync(imgDir, OUT, { recursive: true });
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
+const domain = read('config/site.json').domain;
+if (domain) fs.writeFileSync(path.join(OUT, 'CNAME'), domain + '\n');
 
 console.log(`Built ${artists.length} artists, ${paintings.length} paintings, ${stops.length} movements → dist/ (data: ${data.source}, ${data.fetchedAt})`);
