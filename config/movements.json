@@ -1,0 +1,22 @@
+{
+  "_note": "The timeline's order and dates. Movements in your Notion list, and Painting Style values, are matched by the words in 'match'. A movement you add in Notion that isn't here still appears on the timeline (placed by any years in its text, else at the end).",
+  "stops": [
+    {"id":"renaissance","name":"Renaissance","years":"1400–1600","start":1400,"idea":"Where the walk begins: perspective, anatomy and the rediscovery of antiquity.","match":["renaissance"],"artists":["Raphael","Sandro Botticelli"],"color":"#2F6B6A"},
+    {"id":"baroque","name":"Baroque","years":"1600–1750","start":1600,"idea":"Art as theatre: the Church’s answer to the Reformation, built to make onlookers weep or gasp.","match":["baroque"],"artists":["Artemisia","Vermeer","Caravaggio","Bernini"],"color":"#6E2A1E"},
+    {"id":"romanticism","name":"Romanticism","years":"1780–1850","start":1780,"idea":"Feeling and nature over reason.","match":["romanticism","romantic"],"artists":["John Constable","Jacques Louis David"],"color":"#4E5B3A"},
+    {"id":"impressionism","name":"Impressionism","years":"1860s–1880s","start":1860,"idea":"Small visible brushstrokes, unblended colour, and the accurate depiction of natural light.","match":["impressionism","impressionist"],"exclude":["post-impressionism","abstract"],"artists":["Edgar Degas","Pierre-Auguste Renoir"],"color":"#2F5D7C"},
+    {"id":"post-impressionism","name":"Post-Impressionism","years":"1886–1905","start":1886,"idea":"Colour and form pushed past what the eye sees.","match":["post-impressionism"],"artists":["Vincent Van Gogh","Pierre Bonnard"],"color":"#1E4B8F"},
+    {"id":"bengal-school","name":"Bengal School","years":"1900s–1940s","start":1900,"idea":"Indian painters turn from Western academic styles back to their own traditions.","match":["bengal"],"artists":["Abanindranath Tagore","K. Venkatappa","Jamini Roy"],"color":"#8A5A12"},
+    {"id":"fauvism","name":"Fauvism","years":"1905–1908","start":1905,"idea":"A movement of only a few years and three exhibitions, led by Matisse.","match":["fauvism","fauve"],"artists":["André Derain"],"color":"#A3162B"},
+    {"id":"cubism","name":"Cubism","years":"1907–1920s","start":1907,"idea":"One subject, seen from many sides at once.","match":["cubism"],"artists":["Marie Laurencine"],"color":"#5A4A3A"},
+    {"id":"animalisation","name":"The Animalisation of Art","years":"1910s","start":1910,"idea":"Franz Marc paints the world as animals might feel it.","match":["animalisation","animalization","franz marc"],"artists":["Franz Marc","Wassily Kandinsky"],"color":"#1F4FA3"},
+    {"id":"orphism","name":"Orphism","years":"1912–1914","start":1912,"idea":"Colour as pure rhythm.","match":["orphism"],"artists":["Robert Delaunay"],"color":"#B0422A"},
+    {"id":"bauhaus","name":"Bauhaus","years":"1920–1930","start":1920,"idea":"Art, craft and design under one roof.","match":["bauhaus"],"artists":["Paul Klee","Wassily Kandinsky","Sophie Taeuber"],"color":"#B0102A"},
+    {"id":"surrealism","name":"Surrealism","years":"1920s–1960s","start":1924,"idea":"Dreams, the unconscious and the uncanny, painted with care.","match":["surrealism"],"artists":[],"color":"#8A5A12"},
+    {"id":"abstract-expressionism","name":"Abstract Expressionism","years":"1940s–1950s","start":1943,"idea":"Post-war New York becomes the centre of the art world.","match":["abstract expressionism"],"artists":["Norman Lewis"],"color":"#3A3A3A"},
+    {"id":"pop-art","name":"Pop Art","years":"1950s–1960s","start":1955,"idea":"Soup cans, comics and celebrity as art.","match":["pop art"],"artists":["Andy Warhol","Roy Lichtenstein"],"color":"#C2185B"},
+    {"id":"nouveau-realisme","name":"Nouveau Réalisme","years":"1960s","start":1960,"idea":"Real objects and pure colour in place of painted illusion.","match":["new realism","nouveau réalisme","nouveau realisme"],"artists":[],"color":"#002FA7"},
+    {"id":"minimalism","name":"Minimalism","years":"1960s","start":1962,"idea":"Less, repeated, until it becomes infinite.","match":["minimalism"],"artists":[],"color":"#333333"},
+    {"id":"today","name":"Today","years":"After 2000","start":2000,"idea":"Where my notes are growing now.","match":["after 2000","contemporary"],"artists":[],"color":"#2F6B57"}
+  ]
+}

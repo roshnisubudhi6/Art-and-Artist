@@ -1,0 +1,16 @@
+{
+  "name": "the-art-and-the-artist",
+  "private": true,
+  "type": "module",
+  "description": "Static website built from the Notion page 'The Art and the Artist'.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "fetch": "node scripts/fetch-notion.mjs",
+    "build": "node scripts/build.mjs",
+    "all": "node scripts/fetch-notion.mjs && node scripts/build.mjs",
+    "serve": "npx --yes serve dist"
+  },
+  "optionalDependencies": {
+    "sharp": "0.35.6"
+  }
+}

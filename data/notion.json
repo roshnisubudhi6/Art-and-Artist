@@ -1,0 +1,921 @@
+{
+ "source": "snapshot",
+ "fetchedAt": "2026-12-07T06:20:00Z",
+ "artists": [
+  {
+   "id": "c01b7f15239c44a49289203d8c350e10",
+   "name": "Henri Matisse",
+   "created": "2021-01-12T13:39:41.668Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Fauvism",
+    "Post-Impressionism"
+   ],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/c01b7f15239c44a49289203d8c350e10",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "19e8ed5c758d4910acedbed9d00c775b",
+   "name": "Robert Delaunay",
+   "created": "2021-04-11T13:15:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/19e8ed5c758d4910acedbed9d00c775b",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "22d439c8c2d54e8e94ae6e5072e8b7bd",
+   "name": "Sophie Taeuber",
+   "created": "2021-01-12T13:39:41.669Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/22d439c8c2d54e8e94ae6e5072e8b7bd",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "dce1c7f5f190483bbb264666b67bebc8",
+   "name": "Piet Mondrian",
+   "created": "2021-01-12T13:41:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [],
+   "place": "New York",
+   "era": "",
+   "notion": "https://www.notion.so/dce1c7f5f190483bbb264666b67bebc8",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "19aab2318e844e1fb983dda856e387f7",
+   "name": "Keith Haring",
+   "created": "2021-01-12T13:39:41.668Z",
+   "tags": [
+    "Pop Art"
+   ],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/19aab2318e844e1fb983dda856e387f7",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "05661d5ac20c4087a259f103acda866a",
+   "name": "Roy Lichtenstein",
+   "created": "2021-01-12T13:43:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/05661d5ac20c4087a259f103acda866a",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "e7bbcc998b954149b2fb579a1cf3f48d",
+   "name": "Pierre Bonnard",
+   "created": "2021-01-15T11:21:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/e7bbcc998b954149b2fb579a1cf3f48d",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "33b7cd44c4c44a0997a29f43162ca544",
+   "name": "Claude Monet",
+   "created": "2021-05-10T13:10:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Impressionism"
+   ],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/33b7cd44c4c44a0997a29f43162ca544",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "8630cc07909f4f6dba919d1484beb324",
+   "name": "Paul Cézanne",
+   "created": "2021-06-06T08:15:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Impressionism",
+    "Post-Impressionism"
+   ],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/8630cc07909f4f6dba919d1484beb324",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "39e833fc64934e63a05cad72a339a87b",
+   "name": "Vermeer",
+   "created": "2021-04-13T08:20:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/39e833fc64934e63a05cad72a339a87b",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "0da6e3a0837f49bab138393df9c4a835",
+   "name": "Edgar Degas",
+   "created": "2021-06-06T14:04:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/0da6e3a0837f49bab138393df9c4a835",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "3f5db0cdd25843be8b8983fa2c859d30",
+   "name": "Renoir",
+   "created": "2021-06-06T14:05:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Impressionism"
+   ],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/3f5db0cdd25843be8b8983fa2c859d30",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "6ec89cf5dac741fda53255645b45966a",
+   "name": "Paul Gaugin",
+   "created": "2021-06-06T14:08:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Post-Impressionism"
+   ],
+   "place": "Paris",
+   "era": "",
+   "notion": "https://www.notion.so/6ec89cf5dac741fda53255645b45966a",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "918a5e35a855418da28e0bda3e480e09",
+   "name": "Wassily Kandinsky",
+   "created": "2021-06-07T13:36:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/918a5e35a855418da28e0bda3e480e09",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "4a1400353e4c4e4ba978fe6a7bc0a45a",
+   "name": "Raphael",
+   "created": "2021-06-07T13:41:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/4a1400353e4c4e4ba978fe6a7bc0a45a",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "d876d16d9e15438dab385f06b035002b",
+   "name": "John Constable",
+   "created": "2021-06-13T11:17:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/d876d16d9e15438dab385f06b035002b",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "f3854d463b1c494f86220d8c1ab621a9",
+   "name": "Marie Laurencine",
+   "created": "2021-06-13T11:18:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/f3854d463b1c494f86220d8c1ab621a9",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "decf9c06072d468ea091cb3e0e276fb6",
+   "name": "Edward Hopper",
+   "created": "2021-08-11T04:35:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [],
+   "place": "New York",
+   "era": "",
+   "notion": "https://www.notion.so/decf9c06072d468ea091cb3e0e276fb6",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "27d650a97ec944899ce60f347c3dff90",
+   "name": "Andy Warhol",
+   "created": "2021-08-14T17:52:00.000Z",
+   "tags": [
+    "Painter",
+    "Filmmaker"
+   ],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/27d650a97ec944899ce60f347c3dff90",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "4e252b8ce852471d99947e408cc92ed9",
+   "name": "Nan Goldin",
+   "created": "2021-08-16T08:24:00.000Z",
+   "tags": [
+    "Photographer"
+   ],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/4e252b8ce852471d99947e408cc92ed9",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "15c6af162dc641b9b8cc34c416aebd70",
+   "name": "David Wojnarowicz",
+   "created": "2021-08-16T08:25:00.000Z",
+   "tags": [
+    "Photographer",
+    "Painter"
+   ],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/15c6af162dc641b9b8cc34c416aebd70",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "29db4a91278c4c94b0220f2d6edf2f73",
+   "name": "André Derain",
+   "created": "2021-08-16T12:19:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/29db4a91278c4c94b0220f2d6edf2f73",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "78ae8b2a087b41fd9b3c208d11dca57b",
+   "name": "Jackson Pollock",
+   "created": "2021-08-16T13:18:00.000Z",
+   "tags": [
+    "Painter",
+    "Abstract Expressionism"
+   ],
+   "styles": [],
+   "place": "New York",
+   "era": "",
+   "notion": "https://www.notion.so/78ae8b2a087b41fd9b3c208d11dca57b",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "4a2f5c2c97f24d73ad1513b8fcd3f89b",
+   "name": "Amedeo Modilgilani",
+   "created": "2021-08-16T13:21:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/4a2f5c2c97f24d73ad1513b8fcd3f89b",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "09ecfdbf1e894c208ea1af1ba51867c5",
+   "name": "Peter Hujar",
+   "created": "2021-08-17T10:49:00.000Z",
+   "tags": [
+    "Photographer"
+   ],
+   "styles": [],
+   "place": "New York",
+   "era": "",
+   "notion": "https://www.notion.so/09ecfdbf1e894c208ea1af1ba51867c5",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "42ff1a93912c80469002c858344c61da",
+   "name": "Yves Klein",
+   "created": "2026-12-07T05:30:59.256Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "New Realism"
+   ],
+   "place": "Nice, French Riviera",
+   "era": "1900s",
+   "notion": "https://www.notion.so/42ff1a93912c80469002c858344c61da",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "3caf1a93912c805e86acc239000e918b",
+   "name": "Yayoi Kusama",
+   "created": "2026-08-28T12:14:28.244Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Pop Art",
+    "Surrealism",
+    "Minimalism"
+   ],
+   "place": "Japan and USA",
+   "era": "",
+   "notion": "https://www.notion.so/3caf1a93912c805e86acc239000e918b",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "2d4f1a93912c80fdbc94ec13cf258755",
+   "name": "Jamini Roy",
+   "created": "2025-12-25T16:02:45.724Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/2d4f1a93912c80fdbc94ec13cf258755",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "263f1a93912c80f1b81be2c11fde905b",
+   "name": "Mark Ruthko",
+   "created": "2025-09-03T19:10:30.324Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Abstract Expressionism",
+    "Modern Art"
+   ],
+   "place": "USA",
+   "era": "",
+   "notion": "https://www.notion.so/263f1a93912c80f1b81be2c11fde905b",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "500f15d37f844fd8a14e5bdaad427a57",
+   "name": "Salvador Dali",
+   "created": "2021-08-18T08:19:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Surrealism"
+   ],
+   "place": "Spain",
+   "era": "",
+   "notion": "https://www.notion.so/500f15d37f844fd8a14e5bdaad427a57",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "0c04de52fbae4bf689896c48983094f9",
+   "name": "Gustav Klimt",
+   "created": "2021-08-19T10:13:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Romanticism"
+   ],
+   "place": "Austria",
+   "era": "",
+   "notion": "https://www.notion.so/0c04de52fbae4bf689896c48983094f9",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "c338b2c22b6f4560bc536b7af9d5c53b",
+   "name": "Frida Kahlo",
+   "created": "2021-08-22T18:28:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Surrealism"
+   ],
+   "place": "Mexico",
+   "era": "",
+   "notion": "https://www.notion.so/c338b2c22b6f4560bc536b7af9d5c53b",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "de47181861e14ddb9f9847270909d885",
+   "name": "Jean-Michel Basquiat",
+   "created": "2021-08-26T09:14:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "New York",
+   "era": "",
+   "notion": "https://www.notion.so/de47181861e14ddb9f9847270909d885",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "42c193c680e94f70ab4f9c123d04e959",
+   "name": "Norman Lewis",
+   "created": "2021-08-29T10:19:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/42c193c680e94f70ab4f9c123d04e959",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "b2b862e3ee1d4c7e8ce5774ccdb3a8fc",
+   "name": "Pablo Picasso",
+   "created": "2021-08-29T11:20:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Cubism"
+   ],
+   "place": "Paris",
+   "era": "",
+   "notion": "https://www.notion.so/b2b862e3ee1d4c7e8ce5774ccdb3a8fc",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "fb5ea3837838416eb9d9b6ff38d5263a",
+   "name": "Paul Klee",
+   "created": "2021-08-29T18:46:00.000Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/fb5ea3837838416eb9d9b6ff38d5263a",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "b94e1369009b49efa4e893b8f27f4c1d",
+   "name": "Marisol Escobar",
+   "created": "2021-12-27T06:36:00.000Z",
+   "tags": [
+    "Sculptor"
+   ],
+   "styles": [
+    "Pop Art"
+   ],
+   "place": "New York",
+   "era": "",
+   "notion": "https://www.notion.so/b94e1369009b49efa4e893b8f27f4c1d",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "c65028cfebe84e2789cd57ec00af6040",
+   "name": "Edgar Degas",
+   "created": "2022-05-24T19:25:00.000Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/c65028cfebe84e2789cd57ec00af6040",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "9561d520034f47038c275376cb62afc8",
+   "name": "Vincent Van Gogh",
+   "created": "2023-01-23T13:43:09.352Z",
+   "tags": [],
+   "styles": [],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/9561d520034f47038c275376cb62afc8",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "7d4b9dd3f011443eb78cac45976da42f",
+   "name": "Artemisia",
+   "created": "2023-08-29T13:15:21.233Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Baroque"
+   ],
+   "place": "Italy",
+   "era": "",
+   "notion": "https://www.notion.so/7d4b9dd3f011443eb78cac45976da42f",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "9ee874bfb0e24f3792349edce6ec3b6d",
+   "name": "Van Gogh",
+   "created": "2023-08-29T13:48:43.208Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Post-Impressionism"
+   ],
+   "place": "",
+   "era": "",
+   "notion": "https://www.notion.so/9ee874bfb0e24f3792349edce6ec3b6d",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "145f1a93912c806c99ebd4ffc0bf62b4",
+   "name": "Berthe Morisot",
+   "created": "2024-11-21T15:00:35.774Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Impressionism"
+   ],
+   "place": "Paris",
+   "era": "",
+   "notion": "https://www.notion.so/145f1a93912c806c99ebd4ffc0bf62b4",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "3dbf1a93912c80adad41c33d6334ac48",
+   "name": "K. Venkatappa",
+   "created": "2026-09-14T05:03:59.455Z",
+   "tags": [
+    "Painter",
+    "Sculptor"
+   ],
+   "styles": [],
+   "place": "India",
+   "era": "",
+   "notion": "https://www.notion.so/3dbf1a93912c80adad41c33d6334ac48",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "3dbf1a93912c80b6953dd6ddc69f3a7e",
+   "name": "Abanindranath Tagore",
+   "created": "2026-09-14T05:05:24.868Z",
+   "tags": [],
+   "styles": [],
+   "place": "India",
+   "era": "",
+   "notion": "https://www.notion.so/3dbf1a93912c80b6953dd6ddc69f3a7e",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "3dbf1a93912c800a91c4dea45e03946f",
+   "name": "Yukiko Noritake",
+   "created": "2026-09-14T09:08:46.056Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [],
+   "place": "Paris, France from Japan",
+   "era": "After 2000",
+   "notion": "https://www.notion.so/3dbf1a93912c800a91c4dea45e03946f",
+   "accent": "",
+   "image": null,
+   "body": ""
+  }
+ ],
+ "paintings": [
+  {
+   "id": "5c28890ca5d84b66a16e71211adb3ce7",
+   "name": "1949: Life magazine presents Jackson Pollock as the greatest living painter in America.",
+   "painter": "",
+   "year": null,
+   "created": "2021-08-16T13:17:00.000Z",
+   "notion": "https://www.notion.so/5c28890ca5d84b66a16e71211adb3ce7",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "fbd45ef17672475080916bf12e84a716",
+   "name": "The Death of Socrates",
+   "painter": "Jacques Louis David",
+   "year": 1787,
+   "created": "2021-04-11T09:53:44.644Z",
+   "notion": "https://www.notion.so/fbd45ef17672475080916bf12e84a716",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "99503c8c05504567aa1120370af487d5",
+   "name": "The Birth of Venus",
+   "painter": "Sandro Botticelli",
+   "year": 1486,
+   "created": "2021-04-11T09:53:44.645Z",
+   "notion": "https://www.notion.so/99503c8c05504567aa1120370af487d5",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "4032e2fa64684f06b30320865f5b8f4f",
+   "name": "Luncheon of the boating party",
+   "painter": "Pierre-Auguste Renoir",
+   "year": 1881,
+   "created": "2021-04-11T09:53:44.645Z",
+   "notion": "https://www.notion.so/4032e2fa64684f06b30320865f5b8f4f",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "af8871cf58e04d098c6612ae2a86301f",
+   "name": "Morning in a City",
+   "painter": "Edward Hopper",
+   "year": null,
+   "created": "2021-08-11T04:37:00.000Z",
+   "notion": "https://www.notion.so/af8871cf58e04d098c6612ae2a86301f",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "6ca5b0010e174501b89cd2acb5fb312d",
+   "name": "Nighthawks",
+   "painter": "Edward Hopper",
+   "year": null,
+   "created": "2021-08-16T12:07:00.000Z",
+   "notion": "https://www.notion.so/6ca5b0010e174501b89cd2acb5fb312d",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "1533d76cb64c4ca697f044083bb0b793",
+   "name": "The Scream",
+   "painter": "",
+   "year": null,
+   "created": "2021-08-16T13:25:00.000Z",
+   "notion": "https://www.notion.so/1533d76cb64c4ca697f044083bb0b793",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "86838b4ae131430a9df9a5402fc28165",
+   "name": "Christina's World",
+   "painter": "Andrew Wyeth",
+   "year": 1948,
+   "created": "2021-08-29T09:45:00.000Z",
+   "notion": "https://www.notion.so/86838b4ae131430a9df9a5402fc28165",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "7d652e5576e14fbea3dd1b3a19401b3d",
+   "name": "The Persistence of Memory",
+   "painter": "Salvador Dali",
+   "year": 1931,
+   "created": "2021-08-29T09:50:00.000Z",
+   "notion": "https://www.notion.so/7d652e5576e14fbea3dd1b3a19401b3d",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "ed9fa4d2b59b4c5b94e32b2c3cfa327e",
+   "name": "Three Gorges Dam Migration",
+   "painter": "Yun-Fei Ji",
+   "year": 1994,
+   "created": "2021-08-29T10:04:00.000Z",
+   "notion": "https://www.notion.so/ed9fa4d2b59b4c5b94e32b2c3cfa327e",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "e6afa8beb4bb4c3d8e2691ed2b3e46b6",
+   "name": "Home is a foreign Place",
+   "painter": "Zarina Hashmi",
+   "year": 1999,
+   "created": "2021-08-29T10:07:00.000Z",
+   "notion": "https://www.notion.so/e6afa8beb4bb4c3d8e2691ed2b3e46b6",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "9f323cfdbdda4f84873e85b000d9bf07",
+   "name": "Water Lillies",
+   "painter": "Claude Monet",
+   "year": 1914,
+   "created": "2021-08-29T10:33:00.000Z",
+   "notion": "https://www.notion.so/9f323cfdbdda4f84873e85b000d9bf07",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "6450c8baa4f840c684a3c22519e15a3a",
+   "name": "No. 5, 1948",
+   "painter": "Jack Pollock",
+   "year": 1948,
+   "created": "2023-08-29T14:04:46.821Z",
+   "notion": "https://www.notion.so/6450c8baa4f840c684a3c22519e15a3a",
+   "accent": "",
+   "image": null,
+   "body": ""
+  }
+ ],
+ "movements": [
+  {
+   "text": "Bauhaus Art Movement (1920-1930)",
+   "link": "https://mymodernmet.com/what-is-bauhaus-art-movement/",
+   "page": null
+  },
+  {
+   "text": "Fauve Movement",
+   "link": null,
+   "page": {
+    "title": "About Fauvism",
+    "html": "<p>While Fauvism as a style began around 1904 and continued beyond 1910, the movement as such lasted only a few years, 1905–1908, and had three exhibitions.</p><p>Their leader was Matisse, who had arrived at the Fauve style after earlier experimenting with the various Post-Impressionist styles of Van Gogh, Gauguin, and Cézanne, and the Neo-Impressionism of Seurat, Cross, and Signac.</p>"
+   }
+  },
+  {
+   "text": "Animalisation of Art by Franz Marc",
+   "link": "https://www.khanacademy.org/humanities/art-1010/early-abstraction/expressionism1/a/franz-marc-and-the-animalization-of-art",
+   "page": null
+  },
+  {
+   "text": "Pop Art Movement - Roy Lichtenstein, Andy Warhol",
+   "link": null,
+   "page": null
+  },
+  {
+   "text": "Orphism Art Movement",
+   "link": null,
+   "page": null
+  },
+  {
+   "text": "Impressionist Movement",
+   "link": null,
+   "page": {
+    "title": "About Impressionism",
+    "html": "<p>Impressionism describes <b>a style of painting developed in France during the mid-to-late 19th century</b>; characterizations of the style include small, visible brushstrokes that offer the bare impression of form, unblended color and <mark>an emphasis on the accurate <b>depiction of natural light.</b></mark></p><p>What was the focus of the impressionist movement? Impressionists rebelled against classical subject matter and embraced modernity, desiring to create works that reflected the world in which they lived. Uniting them was a focus on how light could define a moment in time, with color providing definition instead of black lines.</p>"
+   }
+  },
+  {
+   "text": "Abstract Expressionism",
+   "link": null,
+   "page": null,
+   "note": "In the wake of World War II, New York City artists like Pollock, Barnett Newman, and Willem de Kooning began pushing the boundaries of their paintings in a direction that would be dubbed \"Abstract Expressionism\" by art critic Robert Coates in 1946. This wave of modern art made New York the center of the art world, thanks in part to the movement's embrace by esteemed collector and patron Peggy Guggenheim. Pollock's contribution was his drip paintings, of which No. 5, 1948 is his most famous."
+  },
+  {
+   "text": "Renaissance",
+   "link": null,
+   "page": null
+  },
+  {
+   "text": "Baroque",
+   "link": null,
+   "note": "Bernini was a popular artist in the era of Baroque",
+   "page": {
+    "title": "Birth of Baroque",
+    "html": "<p><b>The Protestant Story: Why Art Had to Change.</b> The dramatic visual explosion of the Baroque style was directly triggered by a massive religious revolution called the <b><u>Protestant Reformation</u></b>.</p><p><b>1. The Spark (1517).</b> A German monk named <b>Martin Luther</b> grew furious with the corruption he saw inside the Catholic Church—particularly the practice of selling \"indulgences\" (paying money to have sins forgiven). He nailed his famous <a href=\"https://en.wikipedia.org/wiki/Ninety-five_Theses\"><b>95 Theses</b></a> to a church door, accidentally splitting Western Christianity in half. Those who left the Catholic Church to protest its actions became known as <b>Protestants</b>.</p><p><b>2. The Protestant Stance on Art.</b> As the Protestant movement spread across Northern Europe, its leaders took a very strict stance against religious art. They believed that massive, opulent church paintings and statues bordered on <b>idolatry</b> (worshipping fake idols instead of God).<br>• Protestant churches stripped away decoration, painting their walls flat white.<br>• In some regions, furious riots broke out where crowds smashed stone statues and tore down paintings—an event known as <b><u>Iconoclasm</u></b> (image-breaking).</p><p><b>3. The Catholic Response: The Counter-Reformation.</b> The Catholic Church realized it was losing millions of followers. To figure out how to fight back, church leaders held a series of high-level meetings over 18 years known as the <a href=\"https://en.wikipedia.org/wiki/Council_of_Trent\"><b>Council of Trent</b></a> (1545–1563).</p><p>Instead of banning art, the Catholic Church decided to <b>double down on it</b>. They realized that while Protestants were appealing to people's intellect through reading the Bible, the Catholic Church could appeal directly to people's <b>hearts, senses, and raw emotions</b>.</p><p><b>4. The Birth of Baroque.</b> The Church officially decreed that art should be used to tell biblical stories in the most vivid, theatrical way possible.</p><p>They wanted art that would:<br>• <b>Overwhelm everyday people</b> with the physical majesty of God.<br>• <b>Make onlookers weep or gasp</b> by showing intensely realistic human pain and divine ecstasy.<br>• <b>Reignite a passion for the faith</b> in a way that dry reading never could.</p><p>This holy marketing campaign is exactly where artists like <b>Caravaggio</b> and <b>Bernini</b> came in. The Church handed them massive commissions to build the most dramatic, jaw-dropping spectacles possible. That is why Baroque art feels like a Hollywood blockbuster movie—it was intentionally designed to win a global religious war for the souls of Europe.</p>\n"
+   }
+  }
+ ],
+ "reading": [
+  {
+   "title": "How to Approach works of Morally Bad Artists",
+   "url": "https://www.artaesthetics.net/publications/2019/5/26/conflicted-art-how-to-approach-works-by-morally-bad-artists"
+  },
+  {
+   "title": "Was Van Gogh an Impressionist?",
+   "url": "https://www.artst.org/was-van-gogh-an-impressionist/"
+  },
+  {
+   "title": "Vocabulary of Discussing Art",
+   "url": "https://www.moma.org/momaorg/shared/pdfs/docs/learn/courses/Vocabulary_for_Discussing_Art.pdf"
+  },
+  {
+   "title": "Art history Cheat sheet",
+   "url": "https://substack.com/home/post/p-195372842"
+  }
+ ],
+ "elsewhere": [
+  {
+   "title": "The entire Louvre collection is now online",
+   "url": "https://collections.louvre.fr/en/"
+  },
+  {
+   "title": "Learning Resource (MoMA)",
+   "url": "https://www.moma.org/learn/moma_learning/"
+  }
+ ],
+ "quote": {
+  "text": "Something that I often do is try and give those places and spaces that have never really had a place in the world some sort of authority, and some sort of voice.",
+  "by": "Rachel Whiteread"
+ }
+}

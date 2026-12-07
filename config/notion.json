@@ -1,0 +1,7 @@
+{
+  "_note": "Where the site reads from. Share the page 'The Art and the Artist' with your Notion integration (••• menu → Connections) so these are readable.",
+  "rootPage": "cc4b0cfdfc624aff9a69bce5363b2a6f",
+  "artistsDatabase": "15554e18281e41b98c1b6e447c794dd0",
+  "paintingsDatabase": "df86430051f7476182296ac8c073ec94",
+  "wikipediaImages": true
+}
