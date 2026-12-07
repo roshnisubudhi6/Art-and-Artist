@@ -16,10 +16,6 @@ const TOKEN = process.env.NOTION_TOKEN;
 const IMG_DIR = path.join(ROOT, 'public/img');
 const UA = 'art-notebook-site/1.0 (static site build)';
 
-if (!TOKEN) {
-  console.log('NOTION_TOKEN not set: keeping the existing data/notion.json snapshot.');
-  process.exit(0);
-}
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function notion(pathname, body) {
@@ -196,6 +192,27 @@ async function enrich(item, page, kind) {
   item.imageAccent = await dominant(item.image?.src);
   item.body = await blocksToHtml(await children(page.id), `${kind}-${item.name}`);
   return item;
+}
+
+// ---------- no token: keep the snapshot, but still add pictures ----------
+if (!TOKEN) {
+  console.log('NOTION_TOKEN not set: using the data/notion.json snapshot, adding pictures only.');
+  const file = path.join(ROOT, 'data/notion.json');
+  const snap = JSON.parse(fs.readFileSync(file, 'utf8'));
+  let found = 0;
+  for (const [kind, list] of [['artist', snap.artists], ['painting', snap.paintings]]) {
+    for (const item of list) {
+      if (item.image?.src && fs.existsSync(path.join(ROOT, 'public', item.image.src))) continue;
+      const ov = overrides[kind === 'artist' ? 'artists' : 'paintings']?.[stripTags(item.name).trim()];
+      if (!cfg.wikipediaImages || /^\d{3,4}\s*:/.test(item.name)) continue;
+      item.image = await wikipediaImage(ov?.wiki || encodeURIComponent(stripTags(item.name).trim().replace(/ /g, '_')), stripTags(item.name).trim());
+      item.imageAccent = await dominant(item.image?.src);
+      if (item.image) found++;
+    }
+  }
+  fs.writeFileSync(file, JSON.stringify(snap, null, 1));
+  console.log(`Pictures found for ${found} items.`);
+  process.exit(0);
 }
 
 // ---------- main ----------
