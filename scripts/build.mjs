@@ -248,9 +248,9 @@ page({
       <a class="btn" data-slot="more" href="${esc(todayPick?.more?.url || 'catalogue.html')}">${esc(todayPick?.more?.label || 'Browse the Index')}</a>
     </div>
     <div class="days">
-      <button type="button" class="arrow" data-step="-1" aria-label="Yesterday’s pick">←</button>
+      <button type="button" class="arrow" data-step="-1" aria-label="Yesterday’s pick"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M19 12H5M11 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
       <span data-slot="which">Today’s pick</span>
-      <button type="button" class="arrow" data-step="1" aria-label="Tomorrow’s pick">→</button>
+      <button type="button" class="arrow" data-step="1" aria-label="Tomorrow’s pick"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square"/></svg></button>
     </div>
   </div>
 </section>

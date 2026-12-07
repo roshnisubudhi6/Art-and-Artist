@@ -71,8 +71,10 @@ h2 { font-size: clamp(26px, 3vw, 34px); }
 .hero .blurb:empty { display: none; }
 .actions { display: flex; flex-wrap: wrap; gap: 10px; margin-block: 20px; }
 .days { display: flex; align-items: center; gap: 12px; font-size: 14px; color: var(--muted); }
-.arrow { width: 44px; height: 44px; border: 1.5px solid var(--ink); background: #fff; font-size: 18px; cursor: pointer; }
-.arrow:hover { background: var(--ink); color: #fff; }
+.arrow { -webkit-appearance: none; appearance: none; flex: none; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 1.5px solid var(--ink); background: #fff; color: var(--ink); cursor: pointer; }
+.arrow svg { display: block; width: 20px; height: 20px; }
+@media (hover: hover) { .arrow:hover { background: var(--ink); color: #fff; } }
+.arrow:active { background: var(--ink); color: #fff; }
 
 .search { display: flex; gap: 0; }
 .search input { flex: 1; min-height: 52px; border: 1.5px solid var(--ink); border-right: 0; padding: 0 16px; font: 17px var(--sans); background: #fff; }
