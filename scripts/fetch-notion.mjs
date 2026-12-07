@@ -14,7 +14,7 @@ const cfg = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/notion.json'), 'u
 const overrides = JSON.parse(fs.readFileSync(path.join(ROOT, 'config/overrides.json'), 'utf8'));
 const TOKEN = process.env.NOTION_TOKEN;
 const IMG_DIR = path.join(ROOT, 'public/img');
-const UA = 'art-notebook-site/1.0 (static site build)';
+const UA = 'ArtNotebookStaticSite/1.1 (personal static site build; https://github.com)';
 
 
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -137,8 +137,15 @@ async function blocksToHtml(blocks, slugBase) {
 fs.mkdirSync(IMG_DIR, { recursive: true });
 async function download(url, name) {
   try {
-    const res = await fetch(url, { headers: { 'User-Agent': UA } });
-    if (!res.ok) return null;
+    let res;
+    for (let attempt = 0; attempt < 5; attempt++) {
+      res = await fetch(url, { headers: { 'User-Agent': UA } });
+      if (res.status !== 429 && res.status < 500) break;
+      await sleep((+res.headers.get('retry-after') || 3 * 2 ** attempt) * 1000);
+    }
+    await sleep(url.includes('wikimedia') ? 1500 : 0); // be gentle with Wikimedia
+    if (!res.ok) { console.log(`  picture not downloaded (${res.status}): ${name}`); return null; }
+    if (!(res.headers.get('content-type') || '').startsWith('image/')) return null;
     const type = res.headers.get('content-type') || '';
     const ext = type.includes('png') ? 'png' : type.includes('webp') ? 'webp' : type.includes('gif') ? 'gif' : 'jpg';
     const file = `img/${slugify(name)}.${ext}`;
@@ -156,7 +163,7 @@ async function wikipediaImage(title, name) {
     const r = await (await fetch(api, { headers: { 'User-Agent': UA } })).json();
     const page = Object.values(r.query?.pages || {})[0];
     const src = page?.thumbnail?.source;
-    if (!src) return null;
+    if (!src) { console.log(`  no free picture on Wikipedia: ${name}`); return null; }
     const file = await download(src, `wiki-${name}`);
     return file ? { src: file, credit: 'Wikipedia', creditUrl: `https://en.wikipedia.org/wiki/${title}` } : null;
   } catch {
