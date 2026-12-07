@@ -248,3 +248,4 @@ blockquote cite { display: block; font: 14px var(--sans); color: var(--muted); m
   .tabs button { padding-inline: 9px; font-size: 14px; }
   .tabs button:first-child { padding-left: 0; }
 }
+.mini figcaption { display: none; }

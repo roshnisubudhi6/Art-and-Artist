@@ -138,11 +138,12 @@ const artistMeta = (a) => [(a.roles || a.tags).join(', '), a.place].filter(Boole
 const paintingMeta = (p) => [p.artist?.name || p.painter, p.year, p.movement?.name].filter(Boolean).join(' · ');
 
 // A picture, or a "plate" in the item's colour while there's no picture yet.
-function picture(item, b, { cls = '', label = item.name, sizes = '' } = {}) {
+// Inside a link (cards, table rows, timeline) the credit is plain text: a link inside a link breaks the page.
+function picture(item, b, { cls = '', label = item.name, sizes = '', creditLink = false } = {}) {
   if (item.image?.src) {
-    return `<figure class="pic ${cls}"><img src="${b}${esc(item.image.src)}" alt="${esc(label)}" loading="lazy"${sizes}>${
-      item.image.credit ? `<figcaption><a href="${esc(item.image.creditUrl || '#')}">${esc(item.image.credit)}</a></figcaption>` : ''
-    }</figure>`;
+    const c = item.image.credit;
+    const credit = !c ? '' : creditLink ? `<figcaption><a href="${esc(item.image.creditUrl || '#')}">${esc(c)}</a></figcaption>` : `<figcaption>${esc(c)}</figcaption>`;
+    return `<figure class="pic ${cls}"><img src="${b}${esc(item.image.src)}" alt="${esc(label)}" loading="lazy"${sizes}>${credit}</figure>`;
   }
   return `<figure class="pic plate ${cls}" style="--plate:${esc(item.accent || item.color)}" role="img" aria-label="${esc(label)}"><span>${esc(label)}</span></figure>`;
 }
@@ -436,7 +437,7 @@ for (const a of artists) {
     accent: a.accent,
     body: (b) => `
 <article class="wrap detail">
-  <div class="detail-pic">${picture(a, b)}</div>
+  <div class="detail-pic">${picture(a, b, { creditLink: true })}</div>
   <div class="detail-text">
     <p class="label"><span class="swatch" aria-hidden="true"></span>${esc(a.roles.join(', ') || 'Artist')}</p>
     <h1>${esc(a.name)}</h1>
@@ -461,7 +462,7 @@ for (const p of paintings) {
     accent: p.accent,
     body: (b) => `
 <article class="wrap detail">
-  <div class="detail-pic">${picture(p, b)}</div>
+  <div class="detail-pic">${picture(p, b, { creditLink: true })}</div>
   <div class="detail-text">
     <p class="label"><span class="swatch" aria-hidden="true"></span>${p.isNote ? 'Note' : 'Painting'}</p>
     <h1>${esc(p.name)}</h1>
@@ -484,7 +485,7 @@ for (const s of stops) {
     accent: s.color,
     body: (b) => `
 <article class="wrap detail">
-  <div class="detail-pic">${picture(s.hero || { name: s.name, accent: s.color }, b)}</div>
+  <div class="detail-pic">${picture(s.hero || { name: s.name, accent: s.color }, b, { creditLink: true })}</div>
   <div class="detail-text">
     <p class="label"><span class="swatch" aria-hidden="true"></span>Movement · ${esc(s.years)}</p>
     <h1>${esc(s.name)}</h1>
