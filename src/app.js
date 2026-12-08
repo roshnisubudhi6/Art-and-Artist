@@ -19,7 +19,7 @@
     try { picks = JSON.parse(hero.dataset.picks || '[]'); } catch { picks = []; }
     const today = new Date();
     const dayNo = (d) => Math.floor(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / 864e5);
-    let offset = 0;
+    const offset = 0;
     const slot = (n) => $(`[data-slot="${n}"]`, hero);
     const show = () => {
       if (!picks.length) return;
@@ -37,7 +37,6 @@
       const more = slot('more');
       more.href = p.more ? p.more.url : 'catalogue.html';
       more.textContent = p.more ? p.more.label : 'Browse the Index';
-      slot('which').textContent = offset === 0 ? 'Today’s pick' : offset === -1 ? 'Yesterday’s pick' : offset === 1 ? 'Tomorrow’s pick' : d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long' });
       const fig = document.createElement('figure');
       fig.className = 'pic' + (p.img ? '' : ' plate');
       if (p.img) {
@@ -55,7 +54,6 @@
       }
       slot('pic').replaceChildren(fig);
     };
-    $$('[data-step]', hero).forEach((b) => b.addEventListener('click', () => { offset += +b.dataset.step; show(); }));
     show();
   }
 
