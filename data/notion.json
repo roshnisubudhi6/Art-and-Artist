@@ -151,19 +151,6 @@
    "body": "<p>It's no coincidence that Proust's favourite painter was Vermeer: a painter who knew how to bring out the charm and the value of the everyday.</p><p><a href=\"https://artsandculture.google.com/asset/girl-with-a-pearl-earring/3QFHLJgXCmQm2Q?hl=en-GB&amp;avm=2\">https://artsandculture.google.com/asset/girl-with-a-pearl-earring/3QFHLJgXCmQm2Q?hl=en-GB&amp;avm=2</a></p>"
   },
   {
-   "id": "0da6e3a0837f49bab138393df9c4a835",
-   "name": "Edgar Degas",
-   "created": "2021-06-06T14:04:00.000Z",
-   "tags": [],
-   "styles": [],
-   "place": "",
-   "era": "",
-   "notion": "https://www.notion.so/0da6e3a0837f49bab138393df9c4a835",
-   "accent": "",
-   "image": null,
-   "body": "<p>French Impressionist</p>"
-  },
-  {
    "id": "3f5db0cdd25843be8b8983fa2c859d30",
    "name": "Renoir",
    "created": "2021-06-06T14:05:00.000Z",
@@ -565,27 +552,18 @@
    "id": "c65028cfebe84e2789cd57ec00af6040",
    "name": "Edgar Degas",
    "created": "2022-05-24T19:25:00.000Z",
-   "tags": [],
-   "styles": [],
-   "place": "",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Impressionism"
+   ],
+   "place": "France",
    "era": "",
    "notion": "https://www.notion.so/c65028cfebe84e2789cd57ec00af6040",
    "accent": "",
    "image": null,
-   "body": "<p>Famous for painting ballerinas</p>"
-  },
-  {
-   "id": "9561d520034f47038c275376cb62afc8",
-   "name": "Vincent Van Gogh",
-   "created": "2023-01-23T13:43:09.352Z",
-   "tags": [],
-   "styles": [],
-   "place": "",
-   "era": "",
-   "notion": "https://www.notion.so/9561d520034f47038c275376cb62afc8",
-   "accent": "",
-   "image": null,
-   "body": ""
+   "body": "<p>Famous for painting ballerinas.</p>"
   },
   {
    "id": "7d4b9dd3f011443eb78cac45976da42f",
@@ -606,7 +584,7 @@
   },
   {
    "id": "9ee874bfb0e24f3792349edce6ec3b6d",
-   "name": "Van Gogh",
+   "name": "Vincent Van Gogh",
    "created": "2023-08-29T13:48:43.208Z",
    "tags": [
     "Painter"
@@ -837,7 +815,7 @@
   {
    "id": "6450c8baa4f840c684a3c22519e15a3a",
    "name": "No. 5, 1948",
-   "painter": "Jack Pollock",
+   "painter": "Jackson Pollock",
    "year": 1948,
    "created": "2023-08-29T14:04:46.821Z",
    "notion": "https://www.notion.so/6450c8baa4f840c684a3c22519e15a3a",
