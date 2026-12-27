@@ -40,7 +40,10 @@
     "Vermeer": {"wiki":"Johannes_Vermeer"},
     "Raphael": {"wiki":"Raphael"},
     "Artemisia Gentileschi": {"wiki":"Artemisia_Gentileschi"},
-    "Jamini Roy": {"accent":"#8A3A12","wiki":"Jamini_Roy"},
+    "Jamini Roy": {"accent":"#8A3A12","wiki":"Jamini_Roy","anyLicense":true},
+    "David Wojnarowicz": {"wiki":"David_Wojnarowicz","anyLicense":true},
+    "Peter Hujar": {"wiki":"Peter_Hujar","anyLicense":true},
+    "Norman Lewis": {"wiki":"Norman_Lewis_(artist)","anyLicense":true},
     "Abanindranath Tagore": {"wiki":"Abanindranath_Tagore"},
     "K. Venkatappa": {"wiki":"K._Venkatappa"},
     "Yukiko Noritake": {"accent":"#2F6B57"}
