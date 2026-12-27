@@ -1,7 +1,23 @@
 {
  "source": "notion",
- "fetchedAt": "2026-12-27T13:22:58.803Z",
+ "fetchedAt": "2026-12-27T14:13:36.000Z",
  "artists": [
+  {
+   "id": "443f1a93912c803bb0f6ee1672e46a03",
+   "name": "Gian Lorenzo Bernini",
+   "created": "2026-12-27T14:07:52.494Z",
+   "tags": [
+    "Sculptor",
+    "Painter"
+   ],
+   "styles": [],
+   "place": "Italy",
+   "era": "1600s",
+   "notion": "https://www.notion.so/443f1a93912c803bb0f6ee1672e46a03",
+   "accent": "",
+   "image": null,
+   "body": "<blockquote><p>Bernini was a popular artist in the era of Baroque</p></blockquote><p>One of the most famous Sculpture by Bernini is David.</p>"
+  },
   {
    "id": "c01b7f15239c44a49289203d8c350e10",
    "name": "Henri Matisse",
