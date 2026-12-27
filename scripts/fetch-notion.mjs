@@ -155,6 +155,16 @@ async function download(url, name) {
     return null;
   }
 }
+// Last resort: a picture Roshni pasted inside the Notion page (data field `pageImage`).
+// Either a photo the sync saved in photos/, or the web address of a pasted image.
+async function pageImage(item, kind) {
+  const src = item.pageImage;
+  if (!src) return null;
+  if (!/^https?:/.test(src)) return fs.existsSync(path.join(ROOT, src)) ? { src } : null;
+  const file = await download(src, `page-${kind}-${stripTags(item.name).trim()}`);
+  if (!file) console.log(`  pasted picture not downloaded: ${item.name}`);
+  return file ? { src: file } : null;
+}
 async function wikipediaImage(title, name, anyLicense = false) {
   const cached = fs.readdirSync(IMG_DIR).find((f) => f.startsWith(`wiki-${slugify(name)}.`));
   if (cached) return { src: `img/${cached}`, credit: 'Wikipedia', creditUrl: `https://en.wikipedia.org/wiki/${title}` };
@@ -176,7 +186,7 @@ try { sharp = (await import('sharp')).default; } catch { /* optional */ }
 async function dominant(file) {
   if (!sharp || !file) return '';
   try {
-    const { dominant: d } = await sharp(path.join(ROOT, 'public', file)).stats();
+    const { dominant: d } = await sharp([path.join(ROOT, 'public', file), path.join(ROOT, file)].find((f) => fs.existsSync(f))).stats();
     return '#' + [d.r, d.g, d.b].map((v) => v.toString(16).padStart(2, '0')).join('');
   } catch {
     return '';
@@ -196,6 +206,7 @@ async function enrich(item, page, kind) {
     const title = ov?.wiki || encodeURIComponent(item.name.replace(/ /g, '_'));
     item.image = await wikipediaImage(title, item.name, !!ov?.anyLicense);
   }
+  if (!item.image) item.image = await pageImage(item, kind);
   item.imageAccent = await dominant(item.image?.src);
   item.body = await blocksToHtml(await children(page.id), `${kind}-${item.name}`);
   return item;
@@ -211,8 +222,10 @@ if (!TOKEN) {
     for (const item of list) {
       if (item.image?.src && [path.join(ROOT, 'public', item.image.src), path.join(ROOT, item.image.src)].some((f) => fs.existsSync(f))) continue;
       const ov = overrides[kind === 'artist' ? 'artists' : 'paintings']?.[stripTags(item.name).trim()];
-      if (!cfg.wikipediaImages || /^\d{3,4}\s*:/.test(item.name)) continue;
-      item.image = await wikipediaImage(ov?.wiki || encodeURIComponent(stripTags(item.name).trim().replace(/ /g, '_')), stripTags(item.name).trim(), !!ov?.anyLicense);
+      item.image = null;
+      if (cfg.wikipediaImages && !/^\d{3,4}\s*:/.test(item.name))
+        item.image = await wikipediaImage(ov?.wiki || encodeURIComponent(stripTags(item.name).trim().replace(/ /g, '_')), stripTags(item.name).trim(), !!ov?.anyLicense);
+      if (!item.image) item.image = await pageImage(item, kind);
       item.imageAccent = await dominant(item.image?.src);
       if (item.image) found++;
     }

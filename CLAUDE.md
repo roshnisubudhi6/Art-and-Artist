@@ -43,6 +43,13 @@ publishes the site on every push and every night.
   `<a href>`, `<ul>/<ol>/<li>`, `<h3>`, `<blockquote>`, `<br>`). No scripts, styles or iframes.
 - `image`: `null`, or `{"src":"photos/<slug>.jpg"}` when the row has an Image (or the page has a
   cover). Download it right away (signed URLs expire), resize, save to `photos/`.
+- `pageImage` (optional): when the row has no Image column and no cover, the first picture pasted
+  inside the Notion page. It is used only if Wikipedia has no picture either. Look at the picture
+  first (`notion-get-file-content` shows it) and use it only if it really shows that artist or work.
+  For a file uploaded to Notion (`notion-file-block://…`), `notion-get-file-content` saves it under
+  `/tmp/claude-tool-results/`; convert it to JPEG (crop off screenshot buttons or overlays), save it to
+  `photos/<slug>.jpg` and set `"pageImage":"photos/<slug>.jpg"`. For a pasted web image (`![](https://…)`),
+  set `"pageImage"` to its address; the build downloads it. Keep an existing `pageImage`.
 - Rows with a "Show on site" checkbox that is unticked are left out. Rows without the column stay in.
 
 ## Sync steps
