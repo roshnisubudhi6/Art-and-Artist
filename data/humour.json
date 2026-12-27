@@ -1,0 +1,16 @@
+{
+  "items": [
+    {
+      "id": "4c0e18f150544861919a1ebde91d10ce",
+      "title": "Picasso and Dalí painting an egg",
+      "caption": "One egg, two ways of seeing it. Picasso turns it into a Cubist block; Dalí hangs it, melting, from a branch.",
+      "image": "photos/picasso-and-dali-painting-an-egg.jpg",
+      "alt": "Cartoon of Picasso and Dalí standing back to back at their easels, with an egg on a table between them. Picasso paints it as a cube on a plate; Dalí paints a fried egg dripping from a branch.",
+      "credit": "David Vela",
+      "creditUrl": "https://www.cartoongallery.eu/englishversion/gallery/spain/david-vela/",
+      "creditNote": "Third prize for humorous drawing, World Press Cartoon 2014",
+      "artists": ["Pablo Picasso", "Salvador Dali"],
+      "accent": "#3F6B4C"
+    }
+  ]
+}

@@ -12,6 +12,8 @@ const read = (p) => JSON.parse(fs.readFileSync(path.join(ROOT, p), 'utf8'));
 const data = read('data/notion.json');
 const { stops: stopConfig } = read('config/movements.json');
 const overrides = read('config/overrides.json');
+// Cartoons and art jokes. Kept apart from notion.json so rebuilding that file never drops them.
+const humour = read('data/humour.json').items;
 const site = { title: 'The Art and the Artist', about: 'A growing notebook of the art and artists I’m learning about. Updated from Notion every day.' };
 
 // ---------- Normalise ----------
@@ -80,6 +82,15 @@ function findArtist(name) {
 for (const p of paintings) {
   p.artist = findArtist(p.painter);
   if (p.artist) (p.artist.paintings ||= []).push(p);
+}
+
+for (const h of humour) {
+  h.slug = slugify(h.title);
+  h.url = `humour.html#${h.slug}`;
+  for (const name of h.artists || []) {
+    const a = findArtist(name);
+    if (a) (a.humour ||= []).push(h);
+  }
 }
 
 // ---------- Movements / timeline ----------
@@ -152,6 +163,7 @@ const NAV = [
   ['index.html', 'Home'],
   ['catalogue.html', 'Index'],
   ['timeline.html', 'Timeline'],
+  ...(humour.length ? [['humour.html', 'Humour']] : []),
   ['index.html#reading', 'Reading'],
 ];
 function page({ file, title, body, active, accent = '#111111', bodyClass = '', desc = site.about }) {
@@ -288,7 +300,16 @@ page({
   </a>
 </section>
 
-<section class="band wrap cols" id="reading">
+${humour.length ? `<section class="band wrap joke-teaser">
+  <a class="joke-pic" href="humour.html" tabindex="-1" aria-hidden="true"><img src="${esc(humour[0].image)}" alt="" loading="lazy"></a>
+  <div>
+    <h2>Art humour</h2>
+    <p>${esc(humour[0].title)}, by ${esc(humour[0].credit || 'an artist I haven’t traced yet')}.</p>
+    <a class="btn" href="humour.html">See the joke →</a>
+  </div>
+</section>
+
+` : ''}<section class="band wrap cols" id="reading">
   <div>
     <h2>Reading list</h2>
     <ul class="links">${(data.reading || []).map((r) => `<li><a href="${esc(r.url)}">${esc(r.title)}</a></li>`).join('')}</ul>
@@ -423,6 +444,37 @@ ${stops
 </div>`,
 });
 
+// ---------- Art humour ----------
+if (humour.length) {
+  page({
+    file: 'humour.html',
+    title: 'Art humour',
+    active: 'Humour',
+    accent: safeAccent(humour[0].accent) || undefined,
+    desc: 'Cartoons and jokes about art and artists.',
+    body: (b) => `
+<section class="wrap humour-head">
+  <h1>Art humour</h1>
+  <p>Cartoons and jokes about art that made me smile.</p>
+</section>
+${humour
+  .map((h) => {
+    const people = (h.artists || []).map((n) => findArtist(n)).filter(Boolean);
+    const credit = h.credit ? `Illustration by ${h.creditUrl ? `<a href="${esc(h.creditUrl)}">${esc(h.credit)}</a>` : esc(h.credit)}` : 'Original artist not known';
+    return `<article class="wrap joke" id="${h.slug}">
+  <img src="${b}${esc(h.image)}" alt="${esc(h.alt || h.title)}">
+  <div class="joke-text">
+    <h2>${esc(h.title)}</h2>
+    ${h.caption ? `<p>${esc(h.caption)}</p>` : ''}
+    <p class="small">${credit}.${h.creditNote ? ` ${esc(h.creditNote)}.` : ''}</p>
+    ${people.length ? `<p class="small">In my notes: ${linkList(people, b)}</p>` : ''}
+  </div>
+</article>`;
+  })
+  .join('\n')}`,
+  });
+}
+
 // ---------- Detail pages ----------
 for (const a of artists) {
   page({
@@ -444,6 +496,7 @@ for (const a of artists) {
     </dl>
     ${a.body ? `<div class="prose">${a.body}</div>` : ''}
     ${a.paintings?.length ? `<h2>Paintings</h2><ul class="links">${a.paintings.map((p) => `<li><a href="${b}${p.url}">${esc(p.name)}</a>${p.year ? `, ${p.year}` : ''}</li>`).join('')}</ul>` : ''}
+    ${a.humour?.length ? `<h2>Art humour</h2>${a.humour.map((h) => `<a class="joke-link" href="${b}${h.url}"><img src="${b}${esc(h.image)}" alt="" loading="lazy"><span>${esc(h.title)}</span></a>`).join('')}` : ''}
     <p><a class="btn" href="${b}catalogue.html">← Back to the Index</a></p>
   </div>
 </article>`,

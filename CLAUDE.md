@@ -6,7 +6,9 @@ and pushes it. The GitHub Actions workflow (`.github/workflows/deploy.yml`) then
 publishes the site on every push and every night.
 
 ## Files
-- `data/notion.json` — the site's copy of Notion. The only data file the sync changes.
+- `data/notion.json` — the site's copy of Notion. The sync rebuilds it.
+- `data/humour.json` — the "Art humour" page (`humour.html`), also used for its home teaser and the
+  links on artist pages. The sync may add to it (step 3a) but never removes or rewrites entries.
 - `photos/` — pictures taken from Notion, JPEG, longest side 1400px, quality ~78, named
   `<artist-or-painting-slug>.jpg` (slug = lowercase name, accents removed, hyphens).
 - `config/movements.json` — timeline order, dates and one-line ideas. Add a stop here only when
@@ -60,11 +62,17 @@ publishes the site on every push and every night.
    new rows are added, edited rows updated and deleted rows removed. Keep an existing `image`
    and `body` when Notion's page hasn't changed. Set `source` to `"notion"` and `fetchedAt` to now.
 3. New Image in Notion → save to `photos/`. Never delete a file from `photos/`; mention unused ones.
+3a. Pictures in the "others" section: each `data/humour.json` item's `id` is the Notion image block
+   id (no dashes). If an image there has no item yet and is clearly a cartoon or joke about art, add
+   one at the top with `id`, `title`, `caption`, `image`, `alt`, `credit`, `creditUrl`, `creditNote`,
+   `artists` (names as in Notion) and `accent`. Crop away any screenshot or tweet around the
+   picture and save it to `photos/`. Fill `credit` only when a source names the original artist;
+   otherwise leave it `""` and say so. If it isn't clearly art humour, leave it out and mention it.
 4. A new movement in the Notion list that matches no stop in `config/movements.json` still shows
    on the timeline (placed by any year in its text). Only if its era is clear, add a stop with
    `id`, `name`, `years`, `start`, a one-line `idea` and `match` words, in date order, and say so.
 5. Check: `node scripts/build.mjs` runs without errors, and open `dist/index.html`,
-   `dist/catalogue.html` and `dist/timeline.html` in a headless browser with no script errors.
+   `dist/catalogue.html`, `dist/timeline.html` and `dist/humour.html` in a headless browser with no script errors.
    Don't commit `dist/`.
 6. Commit with a message listing what changed (e.g. "Add Yves Klein; 1 painting, 2 photos") and
    push to `main`. If nothing changed apart from `fetchedAt`, don't commit.
