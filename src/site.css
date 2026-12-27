@@ -186,6 +186,17 @@ blockquote cite { display: block; font: 14px var(--sans); color: var(--muted); m
 .prose mark { background: #fff3b0; }
 .detail h2 { margin-top: 28px; }
 
+/* Art humour */
+.humour-head { padding-block: 40px 24px; }
+.humour-head p { margin: 0; font-size: 17px; }
+.joke { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: end; padding-bottom: clamp(40px, 6vw, 80px); }
+.joke img { width: 100%; height: auto; }
+.joke-text p { margin: 0 0 12px; }
+.joke-teaser { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: clamp(20px, 4vw, 48px); align-items: center; }
+.joke-teaser p { margin: 0 0 20px; }
+.joke-link { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
+.joke-link img { width: 140px; flex: none; }
+
 /* Tablet */
 @media (max-width: 960px) {
   .recent { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -219,7 +230,7 @@ blockquote cite { display: block; font: 14px var(--sans); color: var(--muted); m
   .tile .num { font-size: 38px; }
   .recent { display: flex; overflow-x: auto; scroll-snap-type: x mandatory; gap: 12px; padding-bottom: 6px; }
   .recent .card { flex: 0 0 42%; scroll-snap-align: start; }
-  .cols { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  .cols, .joke, .joke-teaser { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px 12px; }
   .card .name { font-size: 19px; }
   .ptable thead { display: none; }
