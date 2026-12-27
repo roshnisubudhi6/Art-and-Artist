@@ -11,6 +11,9 @@ A static website built from the Notion page **The Art and the Artist**. Notion s
 
 ## How it stays up to date
 
+A scheduled Claude task reads Notion with the Notion connector every few days, updates `data/notion.json` and `photos/`, and pushes (see `CLAUDE.md`). Each push, and a nightly run, rebuilds the site. The steps below also work with a `NOTION_TOKEN` secret instead.
+
+
 1. `scripts/fetch-notion.mjs` reads Notion through the official API (read only; it never edits Notion) and writes `data/notion.json`. It also downloads pictures into `public/img/`.
 2. `scripts/build.mjs` turns that into plain HTML in `dist/`.
 3. `.github/workflows/deploy.yml` runs both every night at 06:00 India time, on every push, and when you press **Run workflow**, then publishes to GitHub Pages.

@@ -503,6 +503,9 @@ fs.mkdirSync(path.join(OUT, 'assets'), { recursive: true });
 for (const f of ['site.css', 'app.js']) fs.copyFileSync(path.join(ROOT, 'src', f), path.join(OUT, 'assets', f));
 const imgDir = path.join(ROOT, 'public');
 if (fs.existsSync(imgDir)) fs.cpSync(imgDir, OUT, { recursive: true });
+// Photos taken from Notion by the scheduled sync are committed in photos/.
+const photoDir = path.join(ROOT, 'photos');
+if (fs.existsSync(photoDir)) fs.cpSync(photoDir, path.join(OUT, 'photos'), { recursive: true });
 fs.writeFileSync(path.join(OUT, '.nojekyll'), '');
 const domain = read('config/site.json').domain;
 if (domain) fs.writeFileSync(path.join(OUT, 'CNAME'), domain + '\n');

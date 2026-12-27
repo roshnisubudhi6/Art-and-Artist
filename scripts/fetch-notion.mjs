@@ -209,7 +209,7 @@ if (!TOKEN) {
   let found = 0;
   for (const [kind, list] of [['artist', snap.artists], ['painting', snap.paintings]]) {
     for (const item of list) {
-      if (item.image?.src && fs.existsSync(path.join(ROOT, 'public', item.image.src))) continue;
+      if (item.image?.src && [path.join(ROOT, 'public', item.image.src), path.join(ROOT, item.image.src)].some((f) => fs.existsSync(f))) continue;
       const ov = overrides[kind === 'artist' ? 'artists' : 'paintings']?.[stripTags(item.name).trim()];
       if (!cfg.wikipediaImages || /^\d{3,4}\s*:/.test(item.name)) continue;
       item.image = await wikipediaImage(ov?.wiki || encodeURIComponent(stripTags(item.name).trim().replace(/ /g, '_')), stripTags(item.name).trim(), !!ov?.anyLicense);

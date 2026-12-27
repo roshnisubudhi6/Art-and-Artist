@@ -1,0 +1,67 @@
+# The Art and the Artist — how to update this site
+
+Roshni's art notebook website, served by GitHub Pages at https://artandtheartist.roshnisubudhi.com/.
+Roshni writes in Notion; a scheduled Claude sync copies her Notion content into `data/notion.json`
+and pushes it. The GitHub Actions workflow (`.github/workflows/deploy.yml`) then builds and
+publishes the site on every push and every night.
+
+## Files
+- `data/notion.json` — the site's copy of Notion. The only data file the sync changes.
+- `photos/` — pictures taken from Notion, JPEG, longest side 1400px, quality ~78, named
+  `<artist-or-painting-slug>.jpg` (slug = lowercase name, accents removed, hyphens).
+- `config/movements.json` — timeline order, dates and one-line ideas. Add a stop here only when
+  Roshni adds a new movement to her Notion list and it has no stop yet (see step 4).
+- `config/overrides.json` — accent colours and Wikipedia article names. Don't change it in a sync.
+- `scripts/build.mjs` builds `dist/`. `scripts/fetch-notion.mjs` adds Wikipedia pictures in CI.
+  Don't change code, styles or the design in a sync unless Roshni asks.
+
+## Notion source (read only — never edit, add to or delete anything in Notion)
+- Page "The Art and the Artist": `cc4b0cfdfc624aff9a69bce5363b2a6f`.
+- Artists/Painters/Photographers: `collection://57ffea57-1975-4ccf-b00b-df875b78c5a8`
+  (Name, Tags, Painting Style, Place, Era; optional Image, Accent colour, Show on site).
+- Famous Paintings: `collection://6ab6d8d2-794f-44fb-a43e-34427de2f7ca`
+  (Name, Painter, Year; optional Image, Accent colour, Show on site).
+- On the page itself: the numbered list under "List of Famous Art and Art Movements" (each item,
+  its link, its toggle note and its sub-page), the "Articles" links, and the "others" section
+  (the quote and the links).
+
+## data/notion.json format
+```json
+{"source":"notion","fetchedAt":"<ISO time of this sync>",
+ "artists":[{"id":"<page id, no dashes>","name":"","created":"<Notion created time>",
+   "tags":[],"styles":[],"place":"","era":"","notion":"https://www.notion.so/<id>",
+   "accent":"<Accent colour or ''>","image":null,"body":"<page body as simple HTML or ''>"}],
+ "paintings":[{"id":"","name":"","painter":"","year":1931,"created":"","notion":"",
+   "accent":"","image":null,"body":""}],
+ "movements":[{"text":"Fauve Movement","link":null,"note":"","page":{"title":"About Fauvism","html":"<p>…</p>"}}],
+ "reading":[{"title":"","url":""}],
+ "elsewhere":[{"title":"","url":""}],
+ "quote":{"text":"","by":""}}
+```
+- Keep Notion's text as Roshni wrote it (spelling included). Strip HTML tags from names.
+- `body` / `page.html`: Notion page content as simple HTML (`<p>`, `<b>`, `<i>`, `<u>`, `<mark>`,
+  `<a href>`, `<ul>/<ol>/<li>`, `<h3>`, `<blockquote>`, `<br>`). No scripts, styles or iframes.
+- `image`: `null`, or `{"src":"photos/<slug>.jpg"}` when the row has an Image (or the page has a
+  cover). Download it right away (signed URLs expire), resize, save to `photos/`.
+- Rows with a "Show on site" checkbox that is unticked are left out. Rows without the column stay in.
+
+## Sync steps
+1. Read both data sources (all rows), the main page, and the movement sub-pages with the Notion
+   connector. Fetch each artist and painting page whose content you don't have yet, or whose
+   Notion last-edited time is newer than `fetchedAt`, for its body and Image.
+2. Rebuild `data/notion.json` from Notion in the format above: Notion is the source of truth, so
+   new rows are added, edited rows updated and deleted rows removed. Keep an existing `image`
+   and `body` when Notion's page hasn't changed. Set `source` to `"notion"` and `fetchedAt` to now.
+3. New Image in Notion → save to `photos/`. Never delete a file from `photos/`; mention unused ones.
+4. A new movement in the Notion list that matches no stop in `config/movements.json` still shows
+   on the timeline (placed by any year in its text). Only if its era is clear, add a stop with
+   `id`, `name`, `years`, `start`, a one-line `idea` and `match` words, in date order, and say so.
+5. Check: `node scripts/build.mjs` runs without errors, and open `dist/index.html`,
+   `dist/catalogue.html` and `dist/timeline.html` in a headless browser with no script errors.
+   Don't commit `dist/`.
+6. Commit with a message listing what changed (e.g. "Add Yves Klein; 1 painting, 2 photos") and
+   push to `main`. If nothing changed apart from `fetchedAt`, don't commit.
+   **Commit author:** always commit as Roshni, never as "Claude" or `noreply@anthropic.com`:
+   `git -c user.name="Roshni Subudhi" -c user.email="272141676+roshnisubudhi6@users.noreply.github.com" commit ...`
+   Keep the `Co-Authored-By: Claude ...` trailer at the end of the message.
+7. After the push, check that the "Build and publish" workflow run for that commit succeeded.
