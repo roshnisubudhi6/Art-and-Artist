@@ -200,11 +200,13 @@ blockquote cite { display: block; font: 14px var(--sans); color: var(--muted); m
 /* The language of art */
 .terms-head { padding-block: 40px 24px; }
 .terms-head p { margin: 0; font-size: 17px; }
-.term { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.1fr); gap: 20px clamp(24px, 4vw, 56px); align-items: start; padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.term { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr) 240px; gap: 20px clamp(24px, 3.5vw, 48px); align-items: start; padding-block: clamp(28px, 3vw, 40px); border-top: 1px solid var(--line); }
 .term h2 { margin: 0; overflow-wrap: break-word; }
+.term-body:last-child { grid-column: 2 / -1; }
+.term .prose { max-width: 72ch; }
 .term .prose > :first-child { margin-top: 0; }
 .term .prose > :last-child { margin-bottom: 0; }
-.term-img { width: 100%; max-width: 560px; height: auto; }
+.term-img { width: 100%; max-width: 380px; height: auto; }
 .term-works { display: grid; gap: 24px; }
 .term-works .pic img { height: auto; }
 .term-works .plate { aspect-ratio: 5 / 4; }
@@ -227,7 +229,7 @@ blockquote cite { display: block; font: 14px var(--sans); color: var(--muted); m
 @media (max-width: 960px) {
   .recent { grid-template-columns: repeat(3, minmax(0, 1fr)); }
   .term { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
-  .term-works { grid-column: 2; }
+  .term-works { grid-column: 2; max-width: 240px; }
   .cat-body { grid-template-columns: minmax(0, 1fr); }
   .filters-btn { display: inline-flex; }
   .chips { order: 3; flex: 1 0 100%; }
@@ -277,7 +279,8 @@ blockquote cite { display: block; font: 14px var(--sans); color: var(--muted); m
   .stop-pic { margin-bottom: 10px; }
   .stop-pic.plate span { font-size: 16px; }
   .term { grid-template-columns: minmax(0, 1fr); }
-  .term-works { grid-column: 1; }
+  .term-works, .term-body:last-child { grid-column: 1; }
+  .term-works { max-width: 240px; }
   .ww-scroll { margin-inline: calc(-1 * max(4vw, 16px)); }
   .ww-scroll img { width: 1000px; max-width: none; }
   .ww-hint { display: inline; }

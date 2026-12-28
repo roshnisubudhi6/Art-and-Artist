@@ -2,6 +2,7 @@
 // plus the timeline order in config/. Run: node scripts/build.mjs
 import fs from 'node:fs';
 import path from 'node:path';
+import { createHash } from 'node:crypto';
 import { esc, stripTags, norm, slugify, safeAccent, paletteFor, splitPlaces } from './lib.mjs';
 
 const ROOT = path.resolve(path.dirname(new URL(import.meta.url).pathname), '..');
@@ -184,6 +185,12 @@ const whosWho = (l, b) => `
   <p class="small">${esc([l.note, l.credit].filter(Boolean).join(' '))}</p>
 </section>`;
 
+// Browsers keep site.css and app.js for a while. The version in the address changes with the file,
+// so a new page is never shown with an old stylesheet.
+const asset = (f) => `assets/${f}?v=${createHash('sha256').update(fs.readFileSync(path.join(ROOT, 'src', f))).digest('hex').slice(0, 10)}`;
+const CSS = asset('site.css');
+const JS = asset('app.js');
+
 const NAV = [
   ['index.html', 'Home'],
   ['catalogue.html', 'Index'],
@@ -206,7 +213,7 @@ function page({ file, title, body, active, accent = '#111111', bodyClass = '', d
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="${b}assets/site.css">
+<link rel="stylesheet" href="${b}${CSS}">
 <style>:root{--accent:${esc(accent)}}</style>
 </head>
 <body class="${bodyClass}">
@@ -226,7 +233,7 @@ ${body(b).replaceAll('{{base}}', b)}
     <p class="small">Last updated ${esc(new Date(data.fetchedAt).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }))}.</p>
   </div>
 </footer>
-<script src="${b}assets/app.js" defer></script>
+<script src="${b}${JS}" defer></script>
 </body>
 </html>`;
   const out = path.join(OUT, file);
