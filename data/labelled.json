@@ -1,0 +1,57 @@
+{
+  "items": [
+    {
+      "id": "444f1a93912c801b902fc36f5cbd9a16",
+      "painting": "School of Athens",
+      "title": "Who’s who",
+      "image": "photos/school-of-athens-labelled.jpg",
+      "alt": "The School of Athens with a name label on each figure who can be identified. The names are listed below.",
+      "groups": [
+        {
+          "level": "sure",
+          "label": "Sure",
+          "names": [
+            "Plato",
+            "Aristotle",
+            "Pythagoras",
+            "Ptolemy",
+            "Raphael (self-portrait)"
+          ]
+        },
+        {
+          "level": "accepted",
+          "label": "Widely accepted",
+          "names": [
+            "Socrates",
+            "Heraclitus (with Michelangelo’s face)",
+            "Diogenes",
+            "Euclid (or Archimedes)",
+            "Apollo (statue)",
+            "Athena (statue)"
+          ]
+        },
+        {
+          "level": "debated",
+          "label": "Educated guess, still debated",
+          "names": [
+            "Alcibiades (or Alexander the Great)",
+            "Antisthenes (or Xenophon)",
+            "Hypatia (or F. M. della Rovere)",
+            "Aeschines (or Xenophon)",
+            "Zeno of Citium",
+            "Epicurus",
+            "Boethius (or Anaximander, Empedocles)",
+            "Averroes",
+            "Parmenides",
+            "Federico Gonzaga (named by Vasari)",
+            "Plotinus",
+            "Zoroaster (or Strabo)",
+            "Sodoma (or Perugino)"
+          ]
+        }
+      ],
+      "note": "Everyone without a label has no agreed name.",
+      "credit": "Photo: Vatican Museums via Wikimedia Commons, public domain."
+    }
+  ]
+}

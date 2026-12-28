@@ -7,6 +7,7 @@ A static website built from the Notion page **The Art and the Artist**. Notion s
 - **Home**: painting or artist of the day (rotates daily, alternating painting and artist), search, Browse by, Recently added, a timeline teaser and the reading list.
 - **Index** (`catalogue.html`): every artist, painting and movement, with search, filters (Who, Style, Where from your Notion columns) and sorting.
 - **Timeline**: the movements from the Renaissance to today, alternating left and right along a centre line on every screen size.
+- **Language of art** (`language.html`): the terms under "The language of art" in Notion, linked to the paintings they mention.
 - A page for each artist, painting and movement.
 
 ## How it stays up to date

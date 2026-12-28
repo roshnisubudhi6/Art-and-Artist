@@ -14,6 +14,10 @@ const { stops: stopConfig } = read('config/movements.json');
 const overrides = read('config/overrides.json');
 // Cartoons and art jokes. Kept apart from notion.json so rebuilding that file never drops them.
 const humour = read('data/humour.json').items;
+// "The language of art" section of the Notion page: one entry per toggle.
+const terms = read('data/language.json').terms;
+// Paintings with a labelled "who's who" picture.
+const labelled = read('data/labelled.json').items;
 const site = { title: 'The Art and the Artist', about: 'A growing notebook of the art and artists I’m learning about. Updated from Notion every day.' };
 
 // ---------- Normalise ----------
@@ -93,6 +97,15 @@ for (const h of humour) {
   }
 }
 
+// Terms link to the paintings their text names (names of one word are too easy to match by accident).
+for (const t of terms) {
+  t.slug = slugify(t.title);
+  const text = ` ${norm(stripTags(t.html))} `;
+  t.paintings = paintings.filter((p) => !p.isNote && norm(p.name).includes(' ') && text.includes(` ${norm(p.name)} `));
+  for (const p of t.paintings) (p.terms ||= []).push(t);
+}
+for (const p of paintings) p.labelled = labelled.find((l) => l.id === p.id);
+
 // ---------- Movements / timeline ----------
 const stops = stopConfig.map((s) => ({ ...s, names: s.artists || [], artists: [], extraNames: [], works: [], notion: [] }));
 const stopById = Object.fromEntries(stops.map((s) => [s.id, s]));
@@ -159,10 +172,23 @@ function picture(item, b, { cls = '', label = item.name, sizes = '', creditLink 
   return `<figure class="pic plate ${cls}" style="--plate:${esc(item.accent || item.color)}" role="img" aria-label="${esc(label)}"><span>${esc(label)}</span></figure>`;
 }
 
+// The labelled picture of a painting, with every name also written out as text.
+const whosWho = (l, b) => `
+<section class="wrap whos-who" id="whos-who">
+  <h2>${esc(l.title)}</h2>
+  <div class="ww-scroll" tabindex="0" role="group" aria-label="Labelled picture, scrolls sideways on small screens"><img src="${b}${esc(l.image)}" alt="${esc(l.alt)}" loading="lazy"></div>
+  <p class="small"><span class="ww-hint">Swipe the picture sideways to see everyone. </span><a href="${b}${esc(l.image)}">Open the picture full size</a></p>
+  <div class="ww-names">
+    ${l.groups.map((g) => `<div><h3><i class="ww-key ${esc(g.level)}" aria-hidden="true"></i>${esc(g.label)}</h3><ul>${g.names.map((n) => `<li>${esc(n)}</li>`).join('')}</ul></div>`).join('')}
+  </div>
+  <p class="small">${esc([l.note, l.credit].filter(Boolean).join(' '))}</p>
+</section>`;
+
 const NAV = [
   ['index.html', 'Home'],
   ['catalogue.html', 'Index'],
   ['timeline.html', 'Timeline'],
+  ...(terms.length ? [['language.html', 'Language of art']] : []),
   ...(humour.length ? [['humour.html', 'Humour']] : []),
   ['index.html#reading', 'Reading'],
 ];
@@ -475,6 +501,35 @@ ${humour
   });
 }
 
+// ---------- The language of art ----------
+if (terms.length) {
+  page({
+    file: 'language.html',
+    title: 'The language of art',
+    active: 'Language of art',
+    desc: 'Words for talking about art, with paintings that show them.',
+    body: (b) => `
+<section class="wrap terms-head">
+  <h1>The language of art</h1>
+  <p>Words for talking about art, with paintings from my notes that show them.</p>
+</section>
+<div class="wrap terms">
+${terms
+  .map(
+    (t) => `<section class="term" id="${t.slug}">
+  <h2>${esc(t.title)}</h2>
+  <div class="term-body">
+    ${t.html ? `<div class="prose">${t.html}</div>` : ''}
+    ${t.image ? `<img class="term-img" src="${b}${esc(t.image.src)}" alt="${esc(t.image.alt || t.title)}" loading="lazy">` : ''}
+  </div>
+  ${t.paintings.length ? `<div class="term-works">${t.paintings.map((p) => `<a class="card" href="${b}${p.url}">${picture(p, b)}<span class="name">${esc(p.name)}</span><span class="meta">${esc(paintingMeta(p))}</span></a>`).join('')}</div>` : ''}
+</section>`,
+  )
+  .join('\n')}
+</div>`,
+  });
+}
+
 // ---------- Detail pages ----------
 for (const a of artists) {
   page({
@@ -518,11 +573,13 @@ for (const p of paintings) {
       ${p.painter ? `<dt>Painter</dt><dd>${p.artist ? `<a href="${b}${p.artist.url}">${esc(p.painter)}</a>` : esc(p.painter)}</dd>` : ''}
       ${p.year ? `<dt>Year</dt><dd>${p.year}</dd>` : ''}
       ${p.movement ? `<dt>Movement</dt><dd><a href="${b}${p.movement.url}">${esc(p.movement.name)}</a></dd>` : ''}
+      ${p.terms ? `<dt>Language of art</dt><dd>${p.terms.map((t) => `<a href="${b}language.html#${t.slug}">${esc(t.title)}</a>`).join(', ')}</dd>` : ''}
     </dl>
+    ${p.labelled ? `<p><a class="btn dark" href="#whos-who">${esc(p.labelled.title)} in the painting ↓</a></p>` : ''}
     ${p.body ? `<div class="prose">${p.body}</div>` : ''}
     <p><a class="btn" href="${b}catalogue.html?type=painting">← All paintings</a></p>
   </div>
-</article>`,
+</article>${p.labelled ? whosWho(p.labelled, b) : ''}`,
   });
 }
 for (const s of stops) {
