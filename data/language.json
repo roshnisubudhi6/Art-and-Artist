@@ -1,0 +1,28 @@
+{
+  "terms": [
+    {
+      "title": "Contrappossto",
+      "html": "<p><b>Contrapposto</b> (Italian for \"opposite\" or \"counter\") is <b>a standing pose in visual art where a figure puts most of its weight on one foot while its hips, shoulders, and head tilt in opposing directions to create a natural, S-curved sense of movement</b></p>"
+    },
+    {
+      "title": "Foreshortening",
+      "html": "<p>Renaissance artists used foreshortening to create naturalistic art. This technique compresses long objects to appear shorter, giving the illusion of depth. Raphael's 'School of Athens' showcases foreshortening, with Aristotle's hand and Diogenes' thigh appearing closer. This tool was crucial for Renaissance artists to depict a convincing natural world.</p>"
+    },
+    {
+      "title": "Chiaroscuro",
+      "html": "<p>Chiaroscuro, or light and dark, is a key technique for creating realistic art. It involves transitioning from light to dark to give the illusion of volume and mass. Titian's Venus of Urbino is a perfect example, where light and shadow define the figure and the folds in the cloth. This technique, also known as modeling, became popular during the Renaissance.</p>"
+    },
+    {
+      "title": "Linear Perspective",
+      "html": "<p>Linear perspective, a method of creating a three-dimensional world on a two-dimensional surface, was discovered(re-discovered in fact from the romans and greeks) by Filippo Brunelleschi in the early Renaissance. This technique, which uses a vanishing point, horizon line, and orthogonals, was used by artists like Leonardo da Vinci to create realistic and expressive art.</p>"
+    },
+    {
+      "title": "Idealism, Realism, Abstract, Naturalism",
+      "html": "",
+      "image": {
+        "src": "photos/idealism-realism-abstract-naturalism.jpg",
+        "alt": "Two crossed arrows. The upright one runs from idealization at the top to realism at the bottom; the level one runs from abstraction on the left to naturalism on the right."
+      }
+    }
+  ]
+}

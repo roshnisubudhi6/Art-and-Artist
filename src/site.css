@@ -197,9 +197,37 @@ blockquote cite { display: block; font: 14px var(--sans); color: var(--muted); m
 .joke-link { display: flex; align-items: center; gap: 16px; margin-bottom: 24px; }
 .joke-link img { width: 140px; flex: none; }
 
+/* The language of art */
+.terms-head { padding-block: 40px 24px; }
+.terms-head p { margin: 0; font-size: 17px; }
+.term { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr) minmax(0, 1.1fr); gap: 20px clamp(24px, 4vw, 56px); align-items: start; padding-block: clamp(28px, 4vw, 48px); border-top: 1px solid var(--line); }
+.term h2 { margin: 0; overflow-wrap: break-word; }
+.term .prose > :first-child { margin-top: 0; }
+.term .prose > :last-child { margin-bottom: 0; }
+.term-img { width: 100%; max-width: 560px; height: auto; }
+.term-works { display: grid; gap: 24px; }
+.term-works .pic img { height: auto; }
+.term-works .plate { aspect-ratio: 5 / 4; }
+
+/* Labelled painting */
+.whos-who { padding-block: clamp(28px, 4vw, 48px) 16px; border-top: 1px solid var(--line); }
+.ww-scroll { overflow-x: auto; }
+.ww-scroll img { width: 100%; height: auto; }
+.ww-hint { display: none; }
+.ww-names { display: grid; grid-template-columns: 1fr 1fr 2fr; gap: 24px clamp(24px, 4vw, 56px); margin-top: 24px; }
+.ww-names h3 { display: flex; align-items: center; gap: 10px; margin: 0 0 8px; font: 600 15px/1.3 var(--sans); }
+.ww-names ul { list-style: none; margin: 0; padding: 0; }
+.ww-names li { padding: 4px 0; break-inside: avoid; }
+.ww-names div:last-child ul { columns: 2; column-gap: 32px; }
+.ww-key { width: 16px; height: 16px; flex: none; border: 1.5px solid var(--ink); }
+.ww-key.sure { background: var(--ink); }
+.ww-key.debated { background: #ffe08a; border-color: #8a6200; }
+
 /* Tablet */
 @media (max-width: 960px) {
   .recent { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .term { grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); }
+  .term-works { grid-column: 2; }
   .cat-body { grid-template-columns: minmax(0, 1fr); }
   .filters-btn { display: inline-flex; }
   .chips { order: 3; flex: 1 0 100%; }
@@ -220,7 +248,7 @@ blockquote cite { display: block; font: 14px var(--sans); color: var(--muted); m
   .actions { flex-direction: column; }
   .actions .btn { width: 100%; }
   .mark { font-size: 20px; }
-  .top nav { gap: 0 16px; }
+  .top nav { gap: 0 14px; }
   .top nav a { padding-block: 8px; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
   .hero-pic { margin-inline: calc(-1 * max(4vw, 16px)); }
@@ -248,6 +276,12 @@ blockquote cite { display: block; font: 14px var(--sans); color: var(--muted); m
   .stop .idea { font-size: 15px; }
   .stop-pic { margin-bottom: 10px; }
   .stop-pic.plate span { font-size: 16px; }
+  .term { grid-template-columns: minmax(0, 1fr); }
+  .term-works { grid-column: 1; }
+  .ww-scroll { margin-inline: calc(-1 * max(4vw, 16px)); }
+  .ww-scroll img { width: 1000px; max-width: none; }
+  .ww-hint { display: inline; }
+  .ww-names, .ww-names div:last-child ul { grid-template-columns: minmax(0, 1fr); columns: 1; }
   .detail { grid-template-columns: minmax(0, 1fr); padding-top: 0; }
   .detail-pic { position: static; margin-inline: calc(-1 * max(4vw, 16px)); }
   .detail-pic .pic { aspect-ratio: 1 / 1; }

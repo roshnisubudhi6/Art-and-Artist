@@ -9,6 +9,10 @@ publishes the site on every push and every night.
 - `data/notion.json` — the site's copy of Notion. The sync rebuilds it.
 - `data/humour.json` — the "Art humour" page (`humour.html`), also used for its home teaser and the
   links on artist pages. The sync may add to it (step 3a) but never removes or rewrites entries.
+- `data/language.json` — the "Language of art" page (`language.html`). The sync rebuilds it from the
+  "The language of art" section of the Notion page (step 3b).
+- `data/labelled.json` — paintings with a labelled "Who's who" picture, matched by Notion page id.
+  Not in Notion: don't change it or its pictures in a sync.
 - `photos/` — pictures taken from Notion, JPEG, longest side 1400px, quality ~78, named
   `<artist-or-painting-slug>.jpg` (slug = lowercase name, accents removed, hyphens).
 - `config/movements.json` — timeline order, dates and one-line ideas. Add a stop here only when
@@ -24,8 +28,8 @@ publishes the site on every push and every night.
 - Famous Paintings: `collection://6ab6d8d2-794f-44fb-a43e-34427de2f7ca`
   (Name, Painter, Year; optional Image, Accent colour, Show on site).
 - On the page itself: the numbered list under "List of Famous Art and Art Movements" (each item,
-  its link, its toggle note and its sub-page), the "Articles" links, and the "others" section
-  (the quote and the links).
+  its link, its toggle note and its sub-page), the "Articles" links, the toggles under
+  "The language of art", and the "others" section (the quote and the links).
 
 ## data/notion.json format
 ```json
@@ -68,11 +72,16 @@ publishes the site on every push and every night.
    `artists` (names as in Notion) and `accent`. Crop away any screenshot or tweet around the
    picture and save it to `photos/`. Fill `credit` only when a source names the original artist;
    otherwise leave it `""` and say so. If it isn't clearly art humour, leave it out and mention it.
+3b. Rebuild `data/language.json` from the toggles under "The language of art", in Notion's order:
+   `{"terms":[{"title":"<toggle heading>","html":"<its text as simple HTML, or ''>",
+   "image":{"src":"photos/<slug>.jpg","alt":"<what it shows>"}}]}`. Leave `image` out when the toggle
+   has no picture; keep the existing one when the picture hasn't changed. Keep her wording and
+   spelling. The build itself links each term to the paintings its text names.
 4. A new movement in the Notion list that matches no stop in `config/movements.json` still shows
    on the timeline (placed by any year in its text). Only if its era is clear, add a stop with
    `id`, `name`, `years`, `start`, a one-line `idea` and `match` words, in date order, and say so.
 5. Check: `node scripts/build.mjs` runs without errors, and open `dist/index.html`,
-   `dist/catalogue.html`, `dist/timeline.html` and `dist/humour.html` in a headless browser with no script errors.
+   `dist/catalogue.html`, `dist/timeline.html`, `dist/language.html` and `dist/humour.html` in a headless browser with no script errors.
    Don't commit `dist/`.
 6. Commit with a message listing what changed (e.g. "Add Yves Klein; 1 painting, 2 photos") and
    push to `main`. If nothing changed apart from `fetchedAt`, don't commit.
