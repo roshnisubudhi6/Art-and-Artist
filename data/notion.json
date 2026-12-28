@@ -1,6 +1,6 @@
 {
  "source": "notion",
- "fetchedAt": "2026-12-27T14:13:36.000Z",
+ "fetchedAt": "2026-12-28T06:47:30.000Z",
  "artists": [
   {
    "id": "443f1a93912c803bb0f6ee1672e46a03",
@@ -613,7 +613,7 @@
    "notion": "https://www.notion.so/9ee874bfb0e24f3792349edce6ec3b6d",
    "accent": "",
    "image": null,
-   "body": "<p>Many theories exist as to why van Gogh's works weren't appreciated while he was alive, namely that he was ahead of his time, unsociable, mentally troubled and uninterested in marketing himself – the story of many traditional artists. van Gogh himself said, “I can't change the fact that my paintings don't sell.</p><p>In May 1888, Van Gogh rented four rooms in a house on <b>Place Lamartine</b> in Arles (southern France). The green shutters in this painting of the square show where he lived.</p><blockquote><p>Apparently, the yellow used in the Starry Night painting came from Bihar, India.</p><p><a href=\"https://www.cntraveller.in/story/vincent-van-gogh-starry-night-painting-yellow-colour-cow-bihar/\">https://www.cntraveller.in/story/vincent-van-gogh-starry-night-painting-yellow-colour-cow-bihar/</a></p></blockquote><h3>About how Van Gogh saw the color - yellow, a bit too intensely</h3><p><a href=\"https://www.facebook.com/NetflixIsAJoke/videos/437578340048440/?mibextid=9drbnH\">https://www.facebook.com/NetflixIsAJoke/videos/437578340048440/?mibextid=9drbnH</a></p>"
+   "body": "<p>Many theories exist as to why van Gogh's works weren't appreciated while he was alive, namely that he was ahead of his time, unsociable, mentally troubled and uninterested in marketing himself – the story of many traditional artists. van Gogh himself said, “I can't change the fact that my paintings don't sell.</p><p>In May 1888, Van Gogh rented four rooms in a house on <b>Place Lamartine</b> in Arles (southern France). The green shutters in this painting of the square show where he lived.</p><blockquote><p>In 1885, Vincent van Gogh saved up money to visit the newly opened Rijksmuseum in Amsterdam. Deeply inspired by Rembrandt's expressive brushwork, he captured a view of the Singel canal on a small wooden panel.<br>More than a century later, his own work hangs within the walls of the museum he once visited in search of inspiration.</p></blockquote><blockquote><p>Apparently, the yellow used in the Starry Night painting came from Bihar, India.</p><p><a href=\"https://www.cntraveller.in/story/vincent-van-gogh-starry-night-painting-yellow-colour-cow-bihar/\">https://www.cntraveller.in/story/vincent-van-gogh-starry-night-painting-yellow-colour-cow-bihar/</a></p></blockquote><h3>About how Van Gogh saw the color - yellow, a bit too intensely</h3><p><a href=\"https://www.facebook.com/NetflixIsAJoke/videos/437578340048440/?mibextid=9drbnH\">https://www.facebook.com/NetflixIsAJoke/videos/437578340048440/?mibextid=9drbnH</a></p>"
   },
   {
    "id": "145f1a93912c806c99ebd4ffc0bf62b4",
@@ -693,11 +693,44 @@
    "notion": "https://www.notion.so/42ff1a93912c80aa9292e53dd4971476",
    "accent": "",
    "image": null,
-   "body": "",
+   "body": "<p><a href=\"https://rumalearthouse.com/art-house.html\">https://rumalearthouse.com/art-house.html</a></p>",
    "pageImage": "https://th-i.thgim.com/public/incoming/j2xuer/article70942623.ece/alternates/FREE_1200/rumale1.jpg"
   }
  ],
  "paintings": [
+  {
+   "id": "444f1a93912c8034a02df8ae70233713",
+   "name": "Annunciation of the Death of Virgin Mary",
+   "painter": "Duccio",
+   "year": 1311,
+   "created": "2026-12-28T06:09:24.741Z",
+   "notion": "https://www.notion.so/444f1a93912c8034a02df8ae70233713",
+   "accent": "",
+   "image": null,
+   "body": "<p>The space in the painting doesn't really make sense. Duccio is not constructing that architectural space in a way that looks logical to our eye.</p><p>The <i>Annunciation of the Death of the Virgin</i> is <b>a tempera-on-wood panel (c. 1308–1311, roughly 42 × 54 cm)</b> by <b>Duccio di Buoninsegna</b>, originally part of the front crowning panels of his <i>Maestà</i> altarpiece for Siena Cathedral and now kept at the <b>Museo dell'Opera del Duomo</b> in Siena, Italy.</p><blockquote><p>The Annunciation of the Death of the Virgin is a Christian art subject—derived from apocryphal traditions rather than the Gospels—in which the archangel Gabriel visits Mary (often bearing a palm branch) to tell her she will soon die and rejoin Jesus in heaven.</p></blockquote>"
+  },
+  {
+   "id": "444f1a93912c80f18af8d71fd5e61825",
+   "name": "Venus of Urbino",
+   "painter": "Titan",
+   "year": 1538,
+   "created": "2026-12-28T06:04:01.735Z",
+   "notion": "https://www.notion.so/444f1a93912c80f18af8d71fd5e61825",
+   "accent": "",
+   "image": null,
+   "body": "<p>The <a href=\"https://www.google.com/search?kgmid=%2Fm%2F07rbdz&amp;q=venus+of+urbino\"><b><u>Venus of Urbino</u></b></a> is a <b>1538 oil-on-canvas painting by the Venetian Renaissance master </b><a href=\"https://www.google.com/search?kgmid=%2Fm%2F0144mv&amp;q=Venus+of+Urbino+titian\"><b><u>Titian</u></b></a>, <b>housed in the </b><a href=\"https://www.google.com/search?kgmid=%2Fm%2F0cfjp\"><b><u>Uffizi Gallery</u></b></a><b> in Florence, Italy.</b></p>"
+  },
+  {
+   "id": "444f1a93912c801b902fc36f5cbd9a16",
+   "name": "School of Athens",
+   "painter": "Raphael",
+   "year": 1511,
+   "created": "2026-12-28T05:52:42.044Z",
+   "notion": "https://www.notion.so/444f1a93912c801b902fc36f5cbd9a16",
+   "accent": "",
+   "image": null,
+   "body": "<p><a href=\"https://www.google.com/search?kgmid=%2Fm%2F025sm_7&amp;q=school+of+athens+painting+by+raphael+the+school+of+athens\"><b><u>The School of Athens</u></b></a> is a <b>High Renaissance fresco by </b><a href=\"https://www.google.com/search?kgmid=%2Fm%2F0c43g&amp;q=school+of+athens+painting+by+raphael+raphael\"><b><u>Raphael</u></b></a><b>, painted between 1509 and 1511 for Pope Julius II in the Stanze di Raffaello (Apostolic Palace, Vatican City), measuring 500 cm × 770 cm (200 in × 300 in)</b></p><h3>Where is it located now?</h3><p><a href=\"http://www.arthistoryreference.com/t145/3043a.htm\"><b>The School of Athens</b></a> is located in the <a href=\"https://www.google.com/search?kgmid=%2Fm%2F01hfkb\"><b><u>Vatican Museums</u></b></a> in <a href=\"https://www.google.com/search?kgmid=%2Fm%2F07ytt\"><b><u>Vatican City</u></b></a>, inside the <a href=\"https://www.britannica.com/topic/Stanza-della-Segnatura-Vatican-Palace-Rome-Italy\"><b>Stanza della Segnatura</b></a> (one of the four Raphael Rooms in the Apostolic Palace).</p><p>Because it is a <b>fresco</b> painted directly onto the plaster wall, it has never been moved from its original spot. You can view details about the room and its collection on the <a href=\"https://www.google.com/search?kgmid=%2Fm%2F01hfkb\"><u>Vatican Museums</u></a> website.</p>"
+  },
   {
    "id": "5c28890ca5d84b66a16e71211adb3ce7",
    "name": "1949: Life magazine presents Jackson Pollock as the greatest living painter in America.",
