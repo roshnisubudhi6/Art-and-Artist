@@ -1,7 +1,39 @@
 {
  "source": "notion",
- "fetchedAt": "2026-12-28T06:47:30.000Z",
+ "fetchedAt": "2026-12-31T05:14:59.461Z",
  "artists": [
+  {
+   "id": "445f1a93912c80afbf37d0c4b87e0bf4",
+   "name": "Cindy Sherman",
+   "created": "2026-12-29T03:26:24.573Z",
+   "tags": [
+    "Photographer"
+   ],
+   "styles": [],
+   "place": "USA",
+   "era": "",
+   "notion": "https://www.notion.so/445f1a93912c80afbf37d0c4b87e0bf4",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "445f1a93912c806ca78ac8505b7fac22",
+   "name": "Abdur Rahman Chughtai",
+   "created": "2026-12-29T01:00:20.896Z",
+   "tags": [
+    "Painter"
+   ],
+   "styles": [
+    "Chughtai Style"
+   ],
+   "place": "Pakistan",
+   "era": "1900s",
+   "notion": "https://www.notion.so/445f1a93912c806ca78ac8505b7fac22",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
   {
    "id": "443f1a93912c803bb0f6ee1672e46a03",
    "name": "Gian Lorenzo Bernini",
@@ -698,6 +730,39 @@
   }
  ],
  "paintings": [
+  {
+   "id": "445f1a93912c805fbda4e16da4542b92",
+   "name": "Nefertiti",
+   "painter": "",
+   "year": null,
+   "created": "2026-12-29T03:30:47.730Z",
+   "notion": "https://www.notion.so/445f1a93912c805fbda4e16da4542b92",
+   "accent": "",
+   "image": null,
+   "body": "<p>It's a Sculpture.</p>"
+  },
+  {
+   "id": "445f1a93912c80c88f06c1d9e50d2da0",
+   "name": "Lydia in a Loge",
+   "painter": "Mary Cassatt",
+   "year": null,
+   "created": "2026-12-29T03:29:57.143Z",
+   "notion": "https://www.notion.so/445f1a93912c80c88f06c1d9e50d2da0",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
+  {
+   "id": "445f1a93912c80529807f7e195833da2",
+   "name": "Paris Street: Rainy Day",
+   "painter": "Caillebotte",
+   "year": null,
+   "created": "2026-12-29T03:23:38.970Z",
+   "notion": "https://www.notion.so/445f1a93912c80529807f7e195833da2",
+   "accent": "",
+   "image": null,
+   "body": ""
+  },
   {
    "id": "444f1a93912c8034a02df8ae70233713",
    "name": "Annunciation of the Death of Virgin Mary",
