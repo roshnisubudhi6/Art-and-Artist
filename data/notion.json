@@ -1,6 +1,6 @@
 {
  "source": "notion",
- "fetchedAt": "2027-01-02T12:49:10.000Z",
+ "fetchedAt": "2027-01-02T12:55:28.000Z",
  "artists": [
   {
    "id": "445f1a93912c80afbf37d0c4b87e0bf4",
@@ -32,7 +32,8 @@
    "notion": "https://www.notion.so/445f1a93912c806ca78ac8505b7fac22",
    "accent": "",
    "image": null,
-   "body": ""
+   "body": "",
+   "pageImage": "https://thekarachicollective.com/wp-content/uploads/2021/07/M.-A.-Rahman-Chughtai.jpg"
   },
   {
    "id": "443f1a93912c803bb0f6ee1672e46a03",
@@ -764,6 +765,19 @@
    "image": null,
    "body": "",
    "pageImage": "photos/paris-street-rainy-day.jpg"
+  },
+  {
+   "id": "445f1a93912c80c08905d0e9c5f85f8c",
+   "name": "Still Life",
+   "painter": "Giorgio Morandi",
+   "year": 1959,
+   "created": "2026-12-29T03:01:48.085Z",
+   "notion": "https://www.notion.so/445f1a93912c80c08905d0e9c5f85f8c",
+   "accent": "",
+   "image": {
+    "src": "photos/still-life.jpg"
+   },
+   "body": "<p>Giorgio Morandi, Still Life, 1959, oil on canvas, 30.5 x 35.2 cm.</p>"
   },
   {
    "id": "444f1a93912c8034a02df8ae70233713",
